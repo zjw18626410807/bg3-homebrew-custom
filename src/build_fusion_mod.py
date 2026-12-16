@@ -1,5 +1,6 @@
 import shutil
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -8,8 +9,8 @@ MODS_DIR = Path(r"C:\Users\shakou\AppData\Local\Larian Studios\Baldur's Gate 3\M
 SCRATCH = Path(r"C:\Users\shakou\.gemini\antigravity\brain\d1f8ac97-d719-45cc-b6f6-6e119b9a9ad7\scratch")
 OLD_PAK = MODS_DIR / "HomeBrew_EnemyRandomDrops.pak"
 BAK_PAK = SCRATCH / "HomeBrew_EnemyRandomDrops.pak.bak_v1"
-BUILD_DIR = Path(r"C:\Users\shakou\AppData\Local\Temp\hb_drops_v2_build")
-OUT_PAK = Path(r"C:\Users\shakou\AppData\Local\Temp\HomeBrew_EnemyRandomDrops_v2.pak")
+BUILD_DIR = Path(r"C:\Users\shakou\AppData\Local\Temp\hb_drops_v3_build")
+OUT_PAK = Path(r"C:\Users\shakou\AppData\Local\Temp\HomeBrew_EnemyRandomDrops_v3.pak")
 
 # Deterministic localization handles (valid BG3 h<32hex with g> format)
 HANDLES = {
@@ -22,9 +23,25 @@ HANDLES = {
     "CRY_L_NAME": ("h11a10004g3c6bg4e05gb841g9052d0010001", "神铸融合水晶（传奇）"),
     "CRY_L_DESC": ("h11a10004g3c6bg4e05gb841g9052d0010002", "蕴含传奇神力的通用融合水晶。可代替橙色装备放入【装备融合匣】重铸随机橙装，或放入【装备强化匣】用于强化任意品质装备。"),
     "FBOX_NAME":  ("h11b20001g3c6bg4e05gb841g9052d0010001", "【装备融合匣】"),
-    "FBOX_DESC":  ("h11b20001g3c6bg4e05gb841g9052d0010002", "将任意 3 件不要的魔法装备或融合水晶（可混搭）拖入此匣，会自动消耗 3 个材料融合生成 1 件随机装备：3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙（混搭按品质加权）。剧情任务物品与消耗品自动保护，多余水晶自动保留。"),
+    "FBOX_DESC":  ("h11b20001g3c6bg4e05gb841g9052d0010002", "将任意 3 件不要的魔法装备或融合水晶（可混搭）放入此匣，确认无误后点击技能栏【执行装备融合】按钮：3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙（混搭按品质加权）。不会自动误吞，剧情任务物品与消耗品自动保护。"),
     "UBOX_NAME":  ("h11b20002g3c6bg4e05gb841g9052d0010001", "【装备强化匣】"),
-    "UBOX_DESC":  ("h11b20002g3c6bg4e05gb841g9052d0010002", "将 1 件想强化的装备与同品质(或更高)的融合水晶/废装备拖入此匣，可永久强化至 +1 / +2 / +3（分别消耗 2 / 3 / 4 个材料，多余水晶自动保留）。强化完成后主装备自动退回主角背包。建议把融合水晶存在此匣内，拖入主装备即可一键强化！"),
+    "UBOX_DESC":  ("h11b20002g3c6bg4e05gb841g9052d0010002", "将 1 件想强化的装备与同品质(或更高)的融合水晶/废装备放入此匣，确认无误后点击技能栏【执行装备强化】按钮：+1/+2/+3 分别消耗 2/3/4 个材料，多余水晶原样保留，强化完成后主装备自动退回背包。不会自动误吞！"),
+
+    # Active hotbar button spells
+    "SP_FUS_NAME": ("h11d40001g3c6bg4e05gb841g9052d0010001", "【执行装备融合】"),
+    "SP_FUS_DESC": ("h11d40001g3c6bg4e05gb841g9052d0010002", "主动触发【装备融合匣】：消耗匣内 3 件废装备/融合水晶（可混搭），融合生成 1 件随机装备并发送到你的背包（3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙）。0 消耗、无冷却，每次只融合 1 组。"),
+    "SP_UPG_NAME": ("h11d40002g3c6bg4e05gb841g9052d0010001", "【执行装备强化】"),
+    "SP_UPG_DESC": ("h11d40002g3c6bg4e05gb841g9052d0010002", "主动触发【装备强化匣】：消耗匣内 2/3/4 个同品质(或更高)融合水晶或废装备，将主装备永久强化至 +1/+2/+3 并自动退回背包。0 消耗、无冷却，多余水晶原样保留。"),
+
+    # Overhead feedback messages
+    "MSG_FUS_OK":   ("h11e50001g3c6bg4e05gb841g9052d0010001", "装备融合成功！"),
+    "MSG_FUS_LOW":  ("h11e50002g3c6bg4e05gb841g9052d0010001", "融合材料不足（需放入3个）"),
+    "MSG_FUS_NO":   ("h11e50003g3c6bg4e05gb841g9052d0010001", "背包中未找到【装备融合匣】"),
+    "MSG_UPG_OK":   ("h11e50004g3c6bg4e05gb841g9052d0010001", "装备强化成功！"),
+    "MSG_UPG_NOG":  ("h11e50005g3c6bg4e05gb841g9052d0010001", "请先在强化匣放入要强化的装备"),
+    "MSG_UPG_LOW":  ("h11e50006g3c6bg4e05gb841g9052d0010001", "强化材料不足（+1/+2/+3 需 2/3/4 个同阶或高阶水晶/废装）"),
+    "MSG_UPG_MAX":  ("h11e50007g3c6bg4e05gb841g9052d0010001", "该装备已达最高强化等级 (+3)"),
+    "MSG_UPG_NO":   ("h11e50008g3c6bg4e05gb841g9052d0010001", "背包中未找到【装备强化匣】"),
 
     # Upgrade Statuses
     "WPN1_NAME": ("h11c30001g3c6bg4e05gb841g9052d0010001", "【锻造强化 +1】"),
@@ -185,25 +202,74 @@ data "ValueOverride" "1"
 data "Weight" "0.05"
 '''
 
+SPELL_SHOUT_TXT = f'''new entry "Shout_HB_TriggerFusion"
+type "SpellData"
+data "SpellType" "Shout"
+data "TargetConditions" "Self()"
+data "Icon" "statIcons_ArcaneSynergy"
+data "DisplayName" "{HANDLES['SP_FUS_NAME'][0]};1"
+data "Description" "{HANDLES['SP_FUS_DESC'][0]};1"
+data "CastSound" "Action_Cast_Surge"
+data "TargetSound" "Action_Impact_Surge"
+data "VerbalIntent" "Buff"
+data "SpellStyleGroup" "Intent"
+data "PreviewCursor" "Cast"
+data "CastTextEvent" "Cast"
+data "SpellFlags" "IgnoreSilence;Stealth;Invisible"
+data "Sheathing" "DontChange"
+
+new entry "Shout_HB_TriggerUpgrade"
+type "SpellData"
+data "SpellType" "Shout"
+data "TargetConditions" "Self()"
+data "Icon" "Spell_Abjuration_ArmorOfAgathys"
+data "DisplayName" "{HANDLES['SP_UPG_NAME'][0]};1"
+data "Description" "{HANDLES['SP_UPG_DESC'][0]};1"
+data "CastSound" "Action_Cast_Surge"
+data "TargetSound" "Action_Impact_Surge"
+data "VerbalIntent" "Buff"
+data "SpellStyleGroup" "Intent"
+data "PreviewCursor" "Cast"
+data "CastTextEvent" "Cast"
+data "SpellFlags" "IgnoreSilence;Stealth;Invisible"
+data "Sheathing" "DontChange"
+'''
+
+
 def build_status_boost_txt() -> str:
     lines = []
 
-    def add_status(entry, disp_key, desc_key, icon, boosts, stack_id, flags):
+    def add_status(entry, disp_key, desc_key, icon, boosts, stack_id, flags, color=None):
         lines.append(f'new entry "{entry}"')
         lines.append('type "StatusData"')
         lines.append('data "StatusType" "BOOST"')
         lines.append(f'data "DisplayName" "{HANDLES[disp_key][0]};1"')
-        lines.append(f'data "Description" "{HANDLES[desc_key][0]};1"')
+        if desc_key:
+            lines.append(f'data "Description" "{HANDLES[desc_key][0]};1"')
         lines.append(f'data "Icon" "{icon}"')
-        lines.append(f'data "StackId" "{stack_id}"')
-        lines.append('data "StackType" "Overwrite"')
+        if stack_id:
+            lines.append(f'data "StackId" "{stack_id}"')
+            lines.append('data "StackType" "Overwrite"')
         if boosts:
             lines.append(f'data "Boosts" "{boosts}"')
         lines.append(f'data "StatusPropertyFlags" "{flags}"')
+        if color:
+            lines.append(f'data "FormatColor" "{color}"')
         lines.append('')
 
     item_flags = "IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
     char_flags = "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;ApplyToDead;IgnoreResting"
+    msg_flags  = "ForceOverhead;DisablePortraitIndicator;DisableCombatlog"
+
+    # Overhead feedback toast statuses (0-turn instant floating Chinese text)
+    add_status("HB_MSG_FUSION_OK",   "MSG_FUS_OK",  None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Green")
+    add_status("HB_MSG_FUSION_LOW",  "MSG_FUS_LOW", None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_FUSION_NO",   "MSG_FUS_NO",  None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_UPGRADE_OK",  "MSG_UPG_OK",  None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Green")
+    add_status("HB_MSG_UPGRADE_NOG", "MSG_UPG_NOG", None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_UPGRADE_LOW", "MSG_UPG_LOW", None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_UPGRADE_MAX", "MSG_UPG_MAX", None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Gold")
+    add_status("HB_MSG_UPGRADE_NO",  "MSG_UPG_NO",  None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
 
     # Item-level persistent upgrade statuses
     add_status("HB_UPG_WPN_1", "WPN1_NAME", "WPN1_DESC", "statIcons_ArcaneSynergy", "WeaponEnchantment(1)", "HB_FORGE_ITEM", item_flags)
@@ -243,8 +309,8 @@ Ext.Vars.RegisterModVariable(MOD_UUID, "DroppedStats", {
 })
 
 local TIER_ORDER = { "Uncommon", "Rare", "Epic", "Legendary" }
-local TIER_RANK = { Uncommon = 1, Rare = 2, Epic = 3, VeryRare = 3, Legendary = 4 }
-local TIER_CN = { Uncommon = "精良(绿)", Rare = "稀有(蓝)", Epic = "珍奇(紫)", Legendary = "传奇(橙)" }
+local TIER_RANK  = { Uncommon = 1, Rare = 2, Epic = 3, VeryRare = 3, Legendary = 4 }
+local TIER_CN    = { Uncommon = "精良(绿)", Rare = "稀有(蓝)", Epic = "珍奇(紫)", Legendary = "传奇(橙)" }
 
 local CRYSTAL_TEMPLATES = {
     Uncommon  = "11a10001-3c6b-4e05-b841-9052d0010001",
@@ -268,6 +334,9 @@ local CRYSTAL_RANK_BY_STAT = {
 local FUSION_BOX_TPL  = "11b20001-3c6b-4e05-b841-9052d0010001"
 local UPGRADE_BOX_TPL = "11b20002-3c6b-4e05-b841-9052d0010002"
 
+local SPELL_FUSION  = "Shout_HB_TriggerFusion"
+local SPELL_UPGRADE = "Shout_HB_TriggerUpgrade"
+
 local UPGRADE_COSTS = { [0] = 2, [1] = 3, [2] = 4 }
 
 local EQUIP_SLOTS = {
@@ -282,14 +351,19 @@ local ACC_SLOTS = {
     Helmet = true, Cloak = true, Gloves = true, Boots = true, Amulet = true, Ring = true,
 }
 
-local pendingFusion = {}
-local pendingUpgrade = {}
 local firstGearByBox = {}
 local busyContainers = {}
 
 -- =========================================================
 -- Helpers
 -- =========================================================
+local function SafeRead(obj, key)
+    if not obj then return nil end
+    local ok, val = pcall(function() return obj[key] end)
+    if ok then return val end
+    return nil
+end
+
 local function CleanGuid(s)
     if type(s) ~= "string" then return "" end
     local g = s:match("([0-9a-fA-F]%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x)$")
@@ -328,11 +402,9 @@ local function GetStackAmountSafe(itemGuid)
     return 1
 end
 
-local function SafeRead(obj, key)
-    if not obj then return nil end
-    local ok, val = pcall(function() return obj[key] end)
-    if ok then return val end
-    return nil
+local function ShowOverheadMsg(charGuid, msgStatusId)
+    if not charGuid or charGuid == "" then return end
+    pcall(Osi.ApplyStatus, charGuid, msgStatusId, 0.0, 1)
 end
 
 local function GetItemGearInfo(itemGuid)
@@ -426,6 +498,59 @@ local function GetContainerItems(containerGuid)
     return items
 end
 
+-- Recursively find a box by template inside an inventory (character or nested bags)
+local function FindBoxInEntity(entity, targetTpl, depth)
+    if not entity or (depth or 0) > 4 then return nil end
+    local invOwner = entity.InventoryOwner
+    if not invOwner or not invOwner.Inventories then return nil end
+    for _, inv in pairs(invOwner.Inventories) do
+        if inv and inv.InventoryContainer and inv.InventoryContainer.Items then
+            for _, itemObj in pairs(inv.InventoryContainer.Items) do
+                local itemEnt = itemObj and itemObj.Item
+                if itemEnt and itemEnt.Uuid and itemEnt.Uuid.EntityUuid then
+                    local guid = itemEnt.Uuid.EntityUuid
+                    if GetItemTemplateGuid(guid) == targetTpl then
+                        return guid
+                    end
+                    if itemEnt.InventoryOwner then
+                        local nested = FindBoxInEntity(itemEnt, targetTpl, (depth or 0) + 1)
+                        if nested then return nested end
+                    end
+                end
+            end
+        end
+    end
+    return nil
+end
+
+local function FindBoxForCaster(casterGuid, targetTpl)
+    -- 1. Prefer box carried by caster
+    if casterGuid and casterGuid ~= "" then
+        local found = FindBoxInEntity(Ext.Entity.Get(casterGuid), targetTpl, 0)
+        if found then return found end
+    end
+    -- 2. Check all party members
+    local okP, party = pcall(Ext.Entity.GetAllEntitiesWithComponent, "PartyMember")
+    if okP and party then
+        for _, ent in pairs(party) do
+            local found = FindBoxInEntity(ent, targetTpl, 0)
+            if found then return found end
+        end
+    end
+    -- 3. Fallback: scan all ServerItems (e.g. box placed on ground or in camp chest)
+    local okAll, items = pcall(Ext.Entity.GetAllEntitiesWithComponent, "ServerItem")
+    if okAll and items then
+        for _, ent in pairs(items) do
+            if ent.ServerItem and ent.ServerItem.Template and ent.ServerItem.Template.Id then
+                if CleanGuid(ent.ServerItem.Template.Id) == targetTpl and ent.Uuid and ent.Uuid.EntityUuid then
+                    return ent.Uuid.EntityUuid
+                end
+            end
+        end
+    end
+    return nil
+end
+
 local function ConsumeUnits(plan)
     for _, entry in ipairs(plan) do
         if entry.kind == "gear" then
@@ -467,8 +592,11 @@ local function PickGearFromTier(tier, dropped)
             local sid = pool[i]
             if ignoreDropped or not dropped[sid] then
                 local okS, stat = pcall(Ext.Stats.Get, sid)
-                if okS and stat and stat.RootTemplate and stat.RootTemplate ~= "" then
-                    list[#list + 1] = { sid = sid, tpl = stat.RootTemplate }
+                if okS and stat then
+                    local rt = SafeRead(stat, "RootTemplate")
+                    if rt and rt ~= "" then
+                        list[#list + 1] = { sid = sid, tpl = rt }
+                    end
                 end
             end
         end
@@ -477,7 +605,6 @@ local function PickGearFromTier(tier, dropped)
 
     local candidates = collect(false)
     if #candidates == 0 then
-        -- Tier exhausted: clear this tier's history so duplicates can cycle infinitely!
         for i = 1, #pool do
             dropped[pool[i]] = nil
         end
@@ -712,7 +839,7 @@ Ext.Osiris.RegisterListener("Unequipped", 2, "after", function(_, charGuid)
 end)
 
 -- =========================================================
--- Auto-Grant Fusion & Upgrade Boxes (Once, Never Duplicated)
+-- Auto-Grant Boxes & Active Trigger Buttons
 -- =========================================================
 local function PartyHasTemplate(tplGuid)
     local okH, host = pcall(Osi.GetHostCharacter)
@@ -720,7 +847,6 @@ local function PartyHasTemplate(tplGuid)
         local okC, cnt = pcall(Osi.TemplateIsInPartyInventory, tplGuid, host, 0)
         if okC and cnt and cnt > 0 then return true end
     end
-    -- Also scan all existing items in world/camp chest matching template
     local okAll, items = pcall(Ext.Entity.GetAllEntitiesWithComponent, "ServerItem")
     if okAll and items then
         for _, ent in pairs(items) do
@@ -734,9 +860,10 @@ local function PartyHasTemplate(tplGuid)
     return false
 end
 
-local function EnsureForgeBoxes()
+local function EnsureForgeBoxesAndSpells()
     local okH, host = pcall(Osi.GetHostCharacter)
     if not okH or not host or host == "" then return end
+
     if not PartyHasTemplate(FUSION_BOX_TPL) then
         pcall(Osi.TemplateAddTo, FUSION_BOX_TPL, host, 1, 1)
         Ext.Utils.Print("[HomeBrewForge] 已发放【装备融合匣】至主角背包")
@@ -745,12 +872,20 @@ local function EnsureForgeBoxes()
         pcall(Osi.TemplateAddTo, UPGRADE_BOX_TPL, host, 1, 1)
         Ext.Utils.Print("[HomeBrewForge] 已发放【装备强化匣】至主角背包")
     end
+
+    -- Grant the two 0-cost active buttons to the host character
+    for _, sp in ipairs({ SPELL_FUSION, SPELL_UPGRADE }) do
+        local okHas, has = pcall(Osi.HasSpell, host, sp)
+        if not okHas or has ~= 1 then
+            pcall(Osi.AddSpell, host, sp, 0, 1)
+        end
+    end
 end
 
 -- =========================================================
--- Fusion Box Logic (3-for-1 Random Upgrade / Reroll)
+-- Active Fusion Trigger (Only runs when player clicks 【执行装备融合】!)
 -- =========================================================
-local function ProcessFusionBox(boxGuid)
+local function ProcessFusionBox(boxGuid, casterGuid)
     if busyContainers[boxGuid] then return end
     busyContainers[boxGuid] = true
     local ok, err = pcall(function()
@@ -770,9 +905,12 @@ local function ProcessFusionBox(boxGuid)
             end
         end
 
-        if totalUnits < 3 then return end
+        if totalUnits < 3 then
+            ShowOverheadMsg(casterGuid, "HB_MSG_FUSION_LOW")
+            Ext.Utils.Print(string.format("[装备融合匣] 有效材料不足：当前 %d/3 个。", totalUnits))
+            return
+        end
 
-        -- Consume 3 units: prioritize fodder gears first, then crystals (lowest rank first)
         table.sort(gears, function(a, b) return a.rank < b.rank end)
         table.sort(crystals, function(a, b) return a.rank < b.rank end)
 
@@ -794,10 +932,11 @@ local function ProcessFusionBox(boxGuid)
             need = need - take
         end
 
-        if #usedRanks < 3 then return end
+        if #usedRanks < 3 then
+            ShowOverheadMsg(casterGuid, "HB_MSG_FUSION_LOW")
+            return
+        end
 
-        -- Formula: 3 Green(3)->Blue(2), 3 Blue(6)->Purple(3), 3 Purple(9)->Legendary(4), 3 Leg(12)->Legendary(4)
-        -- Mixed tiers smoothly step up with probabilistic rounding!
         local sum = usedRanks[1] + usedRanks[2] + usedRanks[3]
         local targetFloat = (sum / 3.0) + 1.0
         local baseRank = math.floor(targetFloat)
@@ -817,22 +956,23 @@ local function ProcessFusionBox(boxGuid)
         ConsumeUnits(plan)
         SaveDroppedTable(dropped)
 
-        local host = Osi.GetHostCharacter()
-        if host and host ~= "" then
-            Osi.TemplateAddTo(tpl, host, 1, 1)
+        local recipient = (casterGuid and casterGuid ~= "") and casterGuid or Osi.GetHostCharacter()
+        if recipient and recipient ~= "" then
+            Osi.TemplateAddTo(tpl, recipient, 1, 1)
+            ShowOverheadMsg(recipient, "HB_MSG_FUSION_OK")
             Ext.Utils.Print(string.format("[装备融合匣] 融合成功！生成 %s 装备：%s", TIER_CN[outTier] or outTier, sid))
         end
     end)
     if not ok then
         Ext.Utils.PrintWarning("[HomeBrewForge] Fusion error: " .. tostring(err))
     end
-    Ext.Timer.WaitFor(250, function() busyContainers[boxGuid] = nil end)
+    Ext.Timer.WaitFor(200, function() busyContainers[boxGuid] = nil end)
 end
 
 -- =========================================================
--- Upgrade Box Logic (Main Gear + 2/3/4 Fodder or Crystals -> +1/+2/+3)
+-- Active Upgrade Trigger (Only runs when player clicks 【执行装备强化】!)
 -- =========================================================
-local function ProcessUpgradeBox(boxGuid)
+local function ProcessUpgradeBox(boxGuid, casterGuid)
     if busyContainers[boxGuid] then return end
     busyContainers[boxGuid] = true
     local ok, err = pcall(function()
@@ -855,13 +995,15 @@ local function ProcessUpgradeBox(boxGuid)
             end
         end
 
+        local recipient = (casterGuid and casterGuid ~= "") and casterGuid or Osi.GetHostCharacter()
+
         if #gears == 0 then
             firstGearByBox[boxGuid] = nil
+            ShowOverheadMsg(recipient, "HB_MSG_UPGRADE_NOG")
+            Ext.Utils.Print("[装备强化匣] 请先在强化匣内放入 1 件要强化的装备。")
             return
         end
 
-        -- Pick main target gear:
-        -- 1 gear -> unambiguous; multiple gears -> first gear dropped in box, else highest upgraded / highest rarity
         local target = nil
         if #gears == 1 then
             target = gears[1]
@@ -881,22 +1023,20 @@ local function ProcessUpgradeBox(boxGuid)
             target = gears[1]
         end
 
-        local host = Osi.GetHostCharacter()
         local curLvl = target.upgLvl or 0
         if curLvl >= 3 then
-            if host and host ~= "" then
-                pcall(Osi.ToInventory, target.guid, host, 1, 1, 0)
+            if recipient and recipient ~= "" then
+                pcall(Osi.ToInventory, target.guid, recipient, 1, 1, 0)
             end
             firstGearByBox[boxGuid] = nil
-            Ext.Utils.Print("[装备强化匣] 该装备已达到最高强化等级 (+3)，已退回主角背包。")
+            ShowOverheadMsg(recipient, "HB_MSG_UPGRADE_MAX")
+            Ext.Utils.Print("[装备强化匣] 该装备已达到最高强化等级 (+3)，已退回背包。")
             return
         end
 
         local minReqRank = math.max(1, target.rank)
         local need = UPGRADE_COSTS[curLvl] or 2
 
-        -- Gather eligible fodder (other non-story gears of rank >= minReqRank, plus crystals of rank >= minReqRank)
-        -- Prefer exact/lowest eligible rank first so higher crystals aren't wasted!
         local eligible = {}
         for _, g in ipairs(gears) do
             if g.guid ~= target.guid and not g.isStory and g.rank >= minReqRank then
@@ -911,7 +1051,6 @@ local function ProcessUpgradeBox(boxGuid)
 
         table.sort(eligible, function(a, b)
             if a.rank ~= b.rank then return a.rank < b.rank end
-            -- Prefer consuming crystals of matching tier before extra gear if same rank
             if a.kind ~= b.kind then return a.kind == "crystal" end
             return false
         end)
@@ -919,7 +1058,9 @@ local function ProcessUpgradeBox(boxGuid)
         local totalAvail = 0
         for _, e in ipairs(eligible) do totalAvail = totalAvail + e.amount end
         if totalAvail < need then
-            return -- Wait quietly until enough crystals/fodder are added
+            ShowOverheadMsg(recipient, "HB_MSG_UPGRADE_LOW")
+            Ext.Utils.Print(string.format("[装备强化匣] 强化材料不足：需要 %d 个品质 >= %d 的水晶/废装，当前仅 %d 个。", need, minReqRank, totalAvail))
+            return
         end
 
         local plan = {}
@@ -943,54 +1084,39 @@ local function ProcessUpgradeBox(boxGuid)
         pcall(Osi.ApplyStatus, target.guid, statusId, -1.0, 1)
         firstGearByBox[boxGuid] = nil
 
-        if host and host ~= "" then
-            pcall(Osi.ToInventory, target.guid, host, 1, 1, 0)
+        if recipient and recipient ~= "" then
+            pcall(Osi.ToInventory, target.guid, recipient, 1, 1, 0)
+            ShowOverheadMsg(recipient, "HB_MSG_UPGRADE_OK")
         end
 
         Ext.Timer.WaitFor(200, function()
             pcall(SyncAllPartyForgeBonuses)
         end)
 
-        Ext.Utils.Print(string.format("[装备强化匣] 强化成功！%s 已升级至 +%d（消耗 %d 个材料），已退回主角背包。", target.statId or "装备", nextLvl, need))
+        Ext.Utils.Print(string.format("[装备强化匣] 强化成功！%s 已升级至 +%d（消耗 %d 个材料），已退回背包。", target.statId or "装备", nextLvl, need))
     end)
     if not ok then
         Ext.Utils.PrintWarning("[HomeBrewForge] Upgrade error: " .. tostring(err))
     end
-    Ext.Timer.WaitFor(250, function() busyContainers[boxGuid] = nil end)
+    Ext.Timer.WaitFor(200, function() busyContainers[boxGuid] = nil end)
 end
 
 -- =========================================================
--- Inventory Event Listeners & Session Bootstrap
+-- Track first gear dropped into Upgrade Box (NO auto-consume!)
 -- =========================================================
-local function OnItemEnteredContainer(itemGuid, containerGuid)
+local function TrackFirstGearInUpgradeBox(itemGuid, containerGuid)
     if not containerGuid or containerGuid == "" then return end
-    local cTpl = GetItemTemplateGuid(containerGuid)
-    if cTpl == FUSION_BOX_TPL then
-        if pendingFusion[containerGuid] then return end
-        pendingFusion[containerGuid] = true
-        Ext.Timer.WaitFor(180, function()
-            pendingFusion[containerGuid] = nil
-            ProcessFusionBox(containerGuid)
-        end)
-    elseif cTpl == UPGRADE_BOX_TPL then
-        -- Remember first gear dropped into an empty-of-gear upgrade box
-        if not firstGearByBox[containerGuid] then
-            local info = GetItemGearInfo(itemGuid)
-            if info.kind == "gear" then
-                firstGearByBox[containerGuid] = itemGuid
-            end
+    if GetItemTemplateGuid(containerGuid) ~= UPGRADE_BOX_TPL then return end
+    if not firstGearByBox[containerGuid] then
+        local info = GetItemGearInfo(itemGuid)
+        if info.kind == "gear" then
+            firstGearByBox[containerGuid] = itemGuid
         end
-        if pendingUpgrade[containerGuid] then return end
-        pendingUpgrade[containerGuid] = true
-        Ext.Timer.WaitFor(180, function()
-            pendingUpgrade[containerGuid] = nil
-            ProcessUpgradeBox(containerGuid)
-        end)
     end
 end
 
 Ext.Osiris.RegisterListener("AddedTo", 3, "after", function(itemGuid, containerGuid, _)
-    pcall(OnItemEnteredContainer, itemGuid, containerGuid)
+    pcall(TrackFirstGearInUpgradeBox, itemGuid, containerGuid)
 end)
 
 Ext.Entity.Subscribe("InventoryMember", function(ent)
@@ -1000,22 +1126,43 @@ Ext.Entity.Subscribe("InventoryMember", function(ent)
         if not inv or not inv.InventoryIsOwned or not inv.InventoryIsOwned.Owner then return end
         local ownerEnt = inv.InventoryIsOwned.Owner
         if not ownerEnt or not ownerEnt.Uuid then return end
-        local containerGuid = ownerEnt.Uuid.EntityUuid
-        local itemGuid = ent.Uuid.EntityUuid
-        OnItemEnteredContainer(itemGuid, containerGuid)
+        TrackFirstGearInUpgradeBox(ent.Uuid.EntityUuid, ownerEnt.Uuid.EntityUuid)
+    end)
+end)
+
+-- =========================================================
+-- Active Hotbar Spell Button Listener
+-- =========================================================
+Ext.Osiris.RegisterListener("CastedSpell", 5, "after", function(caster, spell, _, _, _)
+    pcall(function()
+        if spell == SPELL_FUSION then
+            local boxGuid = FindBoxForCaster(caster, FUSION_BOX_TPL)
+            if not boxGuid then
+                ShowOverheadMsg(caster, "HB_MSG_FUSION_NO")
+                return
+            end
+            ProcessFusionBox(boxGuid, caster)
+        elseif spell == SPELL_UPGRADE then
+            local boxGuid = FindBoxForCaster(caster, UPGRADE_BOX_TPL)
+            if not boxGuid then
+                ShowOverheadMsg(caster, "HB_MSG_UPGRADE_NO")
+                return
+            end
+            ProcessUpgradeBox(boxGuid, caster)
+        end
     end)
 end)
 
 Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(_, _)
     Ext.Timer.WaitFor(800, function()
-        pcall(EnsureForgeBoxes)
+        pcall(EnsureForgeBoxesAndSpells)
         pcall(SyncAllPartyForgeBonuses)
     end)
 end)
 
 Ext.Events.SessionLoaded:Subscribe(function()
     Ext.Timer.WaitFor(1200, function()
-        pcall(EnsureForgeBoxes)
+        pcall(EnsureForgeBoxesAndSpells)
         pcall(SyncAllPartyForgeBonuses)
     end)
 end)
@@ -1040,26 +1187,26 @@ def run(cmd: list[str]) -> None:
 
 
 def main() -> None:
-    # 1. Backup existing pak once
     SCRATCH.mkdir(parents=True, exist_ok=True)
     if not BAK_PAK.exists() and OLD_PAK.exists():
         shutil.copy2(OLD_PAK, BAK_PAK)
         print(f"Backed up v1 pak -> {BAK_PAK}")
 
-    # 2. Extract existing pak into clean BUILD_DIR to keep meta.lsx, Config.json, LootPools.lua
+    # Extract clean base (meta.lsx, Config.json, LootPools.lua)
+    src_pak = BAK_PAK if BAK_PAK.exists() else OLD_PAK
     if BUILD_DIR.exists():
         shutil.rmtree(BUILD_DIR)
     BUILD_DIR.mkdir(parents=True)
-    run([str(DIVINE), "-g", "bg3", "-a", "extract-package", "-s", str(OLD_PAK), "-d", str(BUILD_DIR)])
+    run([str(DIVINE), "-g", "bg3", "-a", "extract-package", "-s", str(src_pak), "-d", str(BUILD_DIR)])
 
-    # 3. Localization XML + compiled .loca (Chinese & English fallback)
+    # Localization XML + compiled .loca (Chinese & English fallback)
     for lang in ("Chinese", "English"):
         xml_path = BUILD_DIR / "Localization" / lang / "HomeBrew_EnemyRandomDrops.xml"
         loca_path = BUILD_DIR / "Localization" / lang / "HomeBrew_EnemyRandomDrops.loca"
         write_loca_xml(xml_path)
         run([str(DIVINE), "-g", "bg3", "-a", "convert-loca", "-s", str(xml_path), "-d", str(loca_path)])
 
-    # 4. RootTemplates _merged.lsx -> _merged.lsf
+    # RootTemplates _merged.lsx -> _merged.lsf
     rt_dir = BUILD_DIR / "Public" / "HomeBrew_EnemyRandomDrops" / "RootTemplates"
     rt_dir.mkdir(parents=True, exist_ok=True)
     lsx_path = rt_dir / "_merged.lsx"
@@ -1068,29 +1215,28 @@ def main() -> None:
     run([str(DIVINE), "-g", "bg3", "-a", "convert-resource", "-s", str(lsx_path), "-d", str(lsf_path), "-i", "lsx", "-o", "lsf"])
     lsx_path.unlink()
 
-    # 5. Stats Data: Object.txt + Status_BOOST.txt
+    # Stats Data: Object.txt + Spell_Shout.txt + Status_BOOST.txt
     stats_dir = BUILD_DIR / "Public" / "HomeBrew_EnemyRandomDrops" / "Stats" / "Generated" / "Data"
     stats_dir.mkdir(parents=True, exist_ok=True)
     (stats_dir / "Object.txt").write_text(OBJECT_TXT, encoding="utf-8")
+    (stats_dir / "Spell_Shout.txt").write_text(SPELL_SHOUT_TXT, encoding="utf-8")
     (stats_dir / "Status_BOOST.txt").write_text(build_status_boost_txt(), encoding="utf-8")
 
-    # 6. Updated BootstrapServer.lua
+    # Updated BootstrapServer.lua
     lua_path = BUILD_DIR / "Mods" / "HomeBrew_EnemyRandomDrops" / "ScriptExtender" / "Lua" / "BootstrapServer.lua"
     lua_path.write_text(BOOTSTRAP_LUA, encoding="utf-8")
 
-    # 7. Pack into OUT_PAK with lz4
+    # Pack into OUT_PAK with lz4
     if OUT_PAK.exists():
         OUT_PAK.unlink()
     run([str(DIVINE), "-g", "bg3", "-a", "create-package", "-s", str(BUILD_DIR), "-d", str(OUT_PAK), "-c", "lz4"])
-    print(f"Built v2 pak: {OUT_PAK} ({OUT_PAK.stat().st_size} bytes)")
+    print(f"Built v3 pak: {OUT_PAK} ({OUT_PAK.stat().st_size} bytes)")
 
-    # 8. Install into Mods folder unless --no-install is passed
-    import sys
     if "--no-install" not in sys.argv:
         shutil.copy2(OUT_PAK, OLD_PAK)
-        print(f"Installed v2 pak -> {OLD_PAK} ({OLD_PAK.stat().st_size} bytes)")
+        print(f"Installed v3 pak -> {OLD_PAK} ({OLD_PAK.stat().st_size} bytes)")
     else:
-        print("Skipped overwriting Mods pak (--no-install; game is running).")
+        print("Skipped overwriting Mods pak (--no-install).")
 
 
 if __name__ == "__main__":

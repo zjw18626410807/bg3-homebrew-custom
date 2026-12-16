@@ -9,9 +9,21 @@
   <content contentuid="h11a10004g3c6bg4e05gb841g9052d0010001" version="1">神铸融合水晶（传奇）</content>
   <content contentuid="h11a10004g3c6bg4e05gb841g9052d0010002" version="1">蕴含传奇神力的通用融合水晶。可代替橙色装备放入【装备融合匣】重铸随机橙装，或放入【装备强化匣】用于强化任意品质装备。</content>
   <content contentuid="h11b20001g3c6bg4e05gb841g9052d0010001" version="1">【装备融合匣】</content>
-  <content contentuid="h11b20001g3c6bg4e05gb841g9052d0010002" version="1">将任意 3 件不要的魔法装备或融合水晶（可混搭）拖入此匣，会自动消耗 3 个材料融合生成 1 件随机装备：3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙（混搭按品质加权）。剧情任务物品与消耗品自动保护，多余水晶自动保留。</content>
+  <content contentuid="h11b20001g3c6bg4e05gb841g9052d0010002" version="1">将任意 3 件不要的魔法装备或融合水晶（可混搭）放入此匣，确认无误后点击技能栏【执行装备融合】按钮：3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙（混搭按品质加权）。不会自动误吞，剧情任务物品与消耗品自动保护。</content>
   <content contentuid="h11b20002g3c6bg4e05gb841g9052d0010001" version="1">【装备强化匣】</content>
-  <content contentuid="h11b20002g3c6bg4e05gb841g9052d0010002" version="1">将 1 件想强化的装备与同品质(或更高)的融合水晶/废装备拖入此匣，可永久强化至 +1 / +2 / +3（分别消耗 2 / 3 / 4 个材料，多余水晶自动保留）。强化完成后主装备自动退回主角背包。建议把融合水晶存在此匣内，拖入主装备即可一键强化！</content>
+  <content contentuid="h11b20002g3c6bg4e05gb841g9052d0010002" version="1">将 1 件想强化的装备与同品质(或更高)的融合水晶/废装备放入此匣，确认无误后点击技能栏【执行装备强化】按钮：+1/+2/+3 分别消耗 2/3/4 个材料，多余水晶原样保留，强化完成后主装备自动退回背包。不会自动误吞！</content>
+  <content contentuid="h11d40001g3c6bg4e05gb841g9052d0010001" version="1">【执行装备融合】</content>
+  <content contentuid="h11d40001g3c6bg4e05gb841g9052d0010002" version="1">主动触发【装备融合匣】：消耗匣内 3 件废装备/融合水晶（可混搭），融合生成 1 件随机装备并发送到你的背包（3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙）。0 消耗、无冷却，每次只融合 1 组。</content>
+  <content contentuid="h11d40002g3c6bg4e05gb841g9052d0010001" version="1">【执行装备强化】</content>
+  <content contentuid="h11d40002g3c6bg4e05gb841g9052d0010002" version="1">主动触发【装备强化匣】：消耗匣内 2/3/4 个同品质(或更高)融合水晶或废装备，将主装备永久强化至 +1/+2/+3 并自动退回背包。0 消耗、无冷却，多余水晶原样保留。</content>
+  <content contentuid="h11e50001g3c6bg4e05gb841g9052d0010001" version="1">装备融合成功！</content>
+  <content contentuid="h11e50002g3c6bg4e05gb841g9052d0010001" version="1">融合材料不足（需放入3个）</content>
+  <content contentuid="h11e50003g3c6bg4e05gb841g9052d0010001" version="1">背包中未找到【装备融合匣】</content>
+  <content contentuid="h11e50004g3c6bg4e05gb841g9052d0010001" version="1">装备强化成功！</content>
+  <content contentuid="h11e50005g3c6bg4e05gb841g9052d0010001" version="1">请先在强化匣放入要强化的装备</content>
+  <content contentuid="h11e50006g3c6bg4e05gb841g9052d0010001" version="1">强化材料不足（+1/+2/+3 需 2/3/4 个同阶或高阶水晶/废装）</content>
+  <content contentuid="h11e50007g3c6bg4e05gb841g9052d0010001" version="1">该装备已达最高强化等级 (+3)</content>
+  <content contentuid="h11e50008g3c6bg4e05gb841g9052d0010001" version="1">背包中未找到【装备强化匣】</content>
   <content contentuid="h11c30001g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +1】</content>
   <content contentuid="h11c30001g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣淬炼：此武器获得 +1 攻击掷骰与伤害加值。</content>
   <content contentuid="h11c30002g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +2】</content>
