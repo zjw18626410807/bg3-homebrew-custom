@@ -205,33 +205,41 @@ data "Weight" "0.05"
 SPELL_SHOUT_TXT = f'''new entry "Shout_HB_TriggerFusion"
 type "SpellData"
 data "SpellType" "Shout"
+data "Level" "0"
+data "AIFlags" "CanNotUse"
+data "SpellProperties" "ApplyStatus(SELF,HB_PING_FUSION,100,0)"
 data "TargetConditions" "Self()"
 data "Icon" "statIcons_ArcaneSynergy"
 data "DisplayName" "{HANDLES['SP_FUS_NAME'][0]};1"
 data "Description" "{HANDLES['SP_FUS_DESC'][0]};1"
 data "CastSound" "Action_Cast_Surge"
 data "TargetSound" "Action_Impact_Surge"
-data "VerbalIntent" "Buff"
+data "SpellAnimation" "dd86aa43-8189-4d9f-9a5c-454b5fe4a197,,;,,;39daf365-ec06-49a8-81f3-9032640699d7,,;5c400e93-0266-499c-a2e1-75d53358460f,,;cc5b0caf-3ed1-4711-a50d-11dc3f1fdc6a,,;,,;1715b877-4512-472e-9bd0-fd568a112e90,,;,,;,,"
+data "VerbalIntent" "Utility"
 data "SpellStyleGroup" "Intent"
 data "PreviewCursor" "Cast"
 data "CastTextEvent" "Cast"
-data "SpellFlags" "IgnoreSilence;Stealth;Invisible"
+data "SpellFlags" "IgnoreSilence;Stealth;Invisible;ImmediateCast;AllowMoveAndCast;UnavailableInDialogs"
 data "Sheathing" "DontChange"
 
 new entry "Shout_HB_TriggerUpgrade"
 type "SpellData"
 data "SpellType" "Shout"
+data "Level" "0"
+data "AIFlags" "CanNotUse"
+data "SpellProperties" "ApplyStatus(SELF,HB_PING_UPGRADE,100,0)"
 data "TargetConditions" "Self()"
 data "Icon" "Spell_Abjuration_ArmorOfAgathys"
 data "DisplayName" "{HANDLES['SP_UPG_NAME'][0]};1"
 data "Description" "{HANDLES['SP_UPG_DESC'][0]};1"
 data "CastSound" "Action_Cast_Surge"
 data "TargetSound" "Action_Impact_Surge"
-data "VerbalIntent" "Buff"
+data "SpellAnimation" "dd86aa43-8189-4d9f-9a5c-454b5fe4a197,,;,,;39daf365-ec06-49a8-81f3-9032640699d7,,;5c400e93-0266-499c-a2e1-75d53358460f,,;cc5b0caf-3ed1-4711-a50d-11dc3f1fdc6a,,;,,;1715b877-4512-472e-9bd0-fd568a112e90,,;,,;,,"
+data "VerbalIntent" "Utility"
 data "SpellStyleGroup" "Intent"
 data "PreviewCursor" "Cast"
 data "CastTextEvent" "Cast"
-data "SpellFlags" "IgnoreSilence;Stealth;Invisible"
+data "SpellFlags" "IgnoreSilence;Stealth;Invisible;ImmediateCast;AllowMoveAndCast;UnavailableInDialogs"
 data "Sheathing" "DontChange"
 '''
 
@@ -261,7 +269,11 @@ def build_status_boost_txt() -> str:
     char_flags = "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;ApplyToDead;IgnoreResting"
     msg_flags  = "ForceOverhead;DisablePortraitIndicator;DisableCombatlog"
 
-    # Overhead feedback toast statuses (0-turn instant floating Chinese text)
+    # Silent trigger ping statuses for guaranteed spell-cast detection
+    add_status("HB_PING_FUSION",  "SP_FUS_NAME", None, "statIcons_ArcaneSynergy",         "", "HB_PING_FUS", char_flags)
+    add_status("HB_PING_UPGRADE", "SP_UPG_NAME", None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_PING_UPG", char_flags)
+
+    # Overhead feedback toast statuses (floating Chinese text)
     add_status("HB_MSG_FUSION_OK",   "MSG_FUS_OK",  None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Green")
     add_status("HB_MSG_FUSION_LOW",  "MSG_FUS_LOW", None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Red")
     add_status("HB_MSG_FUSION_NO",   "MSG_FUS_NO",  None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Red")
@@ -404,7 +416,10 @@ end
 
 local function ShowOverheadMsg(charGuid, msgStatusId)
     if not charGuid or charGuid == "" then return end
-    pcall(Osi.ApplyStatus, charGuid, msgStatusId, 0.0, 1)
+    pcall(Osi.ApplyStatus, charGuid, msgStatusId, 6.0, 1)
+    Ext.Timer.WaitFor(1500, function()
+        pcall(Osi.RemoveStatus, charGuid, msgStatusId)
+    end)
 end
 
 local function GetItemGearInfo(itemGuid)
@@ -1131,24 +1146,61 @@ Ext.Entity.Subscribe("InventoryMember", function(ent)
 end)
 
 -- =========================================================
--- Active Hotbar Spell Button Listener
+-- Active Hotbar Spell Button Listener (Triple-Hooked + Debounced)
 -- =========================================================
+local lastTriggerAt = {}
+
+local function DispatchForgeAction(caster, action)
+    local key = tostring(caster) .. ":" .. action
+    if lastTriggerAt[key] then return end
+    lastTriggerAt[key] = true
+    Ext.Timer.WaitFor(400, function() lastTriggerAt[key] = nil end)
+
+    if action == "fusion" then
+        local boxGuid = FindBoxForCaster(caster, FUSION_BOX_TPL)
+        if not boxGuid then
+            ShowOverheadMsg(caster, "HB_MSG_FUSION_NO")
+            Ext.Utils.Print("[装备融合匣] 未找到【装备融合匣】")
+            return
+        end
+        ProcessFusionBox(boxGuid, caster)
+    elseif action == "upgrade" then
+        local boxGuid = FindBoxForCaster(caster, UPGRADE_BOX_TPL)
+        if not boxGuid then
+            ShowOverheadMsg(caster, "HB_MSG_UPGRADE_NO")
+            Ext.Utils.Print("[装备强化匣] 未找到【装备强化匣】")
+            return
+        end
+        ProcessUpgradeBox(boxGuid, caster)
+    end
+end
+
+Ext.Osiris.RegisterListener("UsingSpell", 5, "after", function(caster, spell, _, _, _)
+    pcall(function()
+        if spell == SPELL_FUSION then
+            DispatchForgeAction(caster, "fusion")
+        elseif spell == SPELL_UPGRADE then
+            DispatchForgeAction(caster, "upgrade")
+        end
+    end)
+end)
+
 Ext.Osiris.RegisterListener("CastedSpell", 5, "after", function(caster, spell, _, _, _)
     pcall(function()
         if spell == SPELL_FUSION then
-            local boxGuid = FindBoxForCaster(caster, FUSION_BOX_TPL)
-            if not boxGuid then
-                ShowOverheadMsg(caster, "HB_MSG_FUSION_NO")
-                return
-            end
-            ProcessFusionBox(boxGuid, caster)
+            DispatchForgeAction(caster, "fusion")
         elseif spell == SPELL_UPGRADE then
-            local boxGuid = FindBoxForCaster(caster, UPGRADE_BOX_TPL)
-            if not boxGuid then
-                ShowOverheadMsg(caster, "HB_MSG_UPGRADE_NO")
-                return
-            end
-            ProcessUpgradeBox(boxGuid, caster)
+            DispatchForgeAction(caster, "upgrade")
+        end
+    end)
+end)
+
+Ext.Osiris.RegisterListener("StatusApplied", 4, "after", function(target, status, _, _)
+    pcall(function()
+        if status == "HB_PING_FUSION" then
+            DispatchForgeAction(target, "fusion")
+        elseif status == "HB_PING_UPGRADE" then
+            DispatchForgeAction(target, "upgrade")
         end
     end)
 end)

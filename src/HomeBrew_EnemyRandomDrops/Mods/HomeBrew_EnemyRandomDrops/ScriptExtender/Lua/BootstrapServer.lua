@@ -105,7 +105,10 @@ end
 
 local function ShowOverheadMsg(charGuid, msgStatusId)
     if not charGuid or charGuid == "" then return end
-    pcall(Osi.ApplyStatus, charGuid, msgStatusId, 0.0, 1)
+    pcall(Osi.ApplyStatus, charGuid, msgStatusId, 6.0, 1)
+    Ext.Timer.WaitFor(1500, function()
+        pcall(Osi.RemoveStatus, charGuid, msgStatusId)
+    end)
 end
 
 local function GetItemGearInfo(itemGuid)
@@ -832,24 +835,61 @@ Ext.Entity.Subscribe("InventoryMember", function(ent)
 end)
 
 -- =========================================================
--- Active Hotbar Spell Button Listener
+-- Active Hotbar Spell Button Listener (Triple-Hooked + Debounced)
 -- =========================================================
+local lastTriggerAt = {}
+
+local function DispatchForgeAction(caster, action)
+    local key = tostring(caster) .. ":" .. action
+    if lastTriggerAt[key] then return end
+    lastTriggerAt[key] = true
+    Ext.Timer.WaitFor(400, function() lastTriggerAt[key] = nil end)
+
+    if action == "fusion" then
+        local boxGuid = FindBoxForCaster(caster, FUSION_BOX_TPL)
+        if not boxGuid then
+            ShowOverheadMsg(caster, "HB_MSG_FUSION_NO")
+            Ext.Utils.Print("[装备融合匣] 未找到【装备融合匣】")
+            return
+        end
+        ProcessFusionBox(boxGuid, caster)
+    elseif action == "upgrade" then
+        local boxGuid = FindBoxForCaster(caster, UPGRADE_BOX_TPL)
+        if not boxGuid then
+            ShowOverheadMsg(caster, "HB_MSG_UPGRADE_NO")
+            Ext.Utils.Print("[装备强化匣] 未找到【装备强化匣】")
+            return
+        end
+        ProcessUpgradeBox(boxGuid, caster)
+    end
+end
+
+Ext.Osiris.RegisterListener("UsingSpell", 5, "after", function(caster, spell, _, _, _)
+    pcall(function()
+        if spell == SPELL_FUSION then
+            DispatchForgeAction(caster, "fusion")
+        elseif spell == SPELL_UPGRADE then
+            DispatchForgeAction(caster, "upgrade")
+        end
+    end)
+end)
+
 Ext.Osiris.RegisterListener("CastedSpell", 5, "after", function(caster, spell, _, _, _)
     pcall(function()
         if spell == SPELL_FUSION then
-            local boxGuid = FindBoxForCaster(caster, FUSION_BOX_TPL)
-            if not boxGuid then
-                ShowOverheadMsg(caster, "HB_MSG_FUSION_NO")
-                return
-            end
-            ProcessFusionBox(boxGuid, caster)
+            DispatchForgeAction(caster, "fusion")
         elseif spell == SPELL_UPGRADE then
-            local boxGuid = FindBoxForCaster(caster, UPGRADE_BOX_TPL)
-            if not boxGuid then
-                ShowOverheadMsg(caster, "HB_MSG_UPGRADE_NO")
-                return
-            end
-            ProcessUpgradeBox(boxGuid, caster)
+            DispatchForgeAction(caster, "upgrade")
+        end
+    end)
+end)
+
+Ext.Osiris.RegisterListener("StatusApplied", 4, "after", function(target, status, _, _)
+    pcall(function()
+        if status == "HB_PING_FUSION" then
+            DispatchForgeAction(target, "fusion")
+        elseif status == "HB_PING_UPGRADE" then
+            DispatchForgeAction(target, "upgrade")
         end
     end)
 end)
