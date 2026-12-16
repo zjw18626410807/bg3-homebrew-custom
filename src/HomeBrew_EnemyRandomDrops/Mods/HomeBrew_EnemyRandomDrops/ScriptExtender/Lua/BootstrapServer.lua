@@ -95,6 +95,13 @@ local function GetStackAmountSafe(itemGuid)
     return 1
 end
 
+local function SafeRead(obj, key)
+    if not obj then return nil end
+    local ok, val = pcall(function() return obj[key] end)
+    if ok then return val end
+    return nil
+end
+
 local function GetItemGearInfo(itemGuid)
     local tpl = GetItemTemplateGuid(itemGuid)
     if tpl == FUSION_BOX_TPL or tpl == UPGRADE_BOX_TPL then
@@ -120,12 +127,12 @@ local function GetItemGearInfo(itemGuid)
     local okS, stat = pcall(Ext.Stats.Get, sid)
     if not okS or not stat then return { kind = "other" } end
 
-    local stype = stat.Type
+    local stype = tostring(SafeRead(stat, "ModifierList") or "")
     local category = nil
     if stype == "Weapon" then
         category = "WPN"
     elseif stype == "Armor" then
-        local slot = stat.Slot
+        local slot = tostring(SafeRead(stat, "Slot") or "")
         if ARMOR_SLOTS[slot] then
             category = "ARM"
         elseif ACC_SLOTS[slot] then
@@ -137,7 +144,8 @@ local function GetItemGearInfo(itemGuid)
         return { kind = "other" }
     end
 
-    local rank = TIER_RANK[stat.Rarity] or 0
+    local rarity = tostring(SafeRead(stat, "Rarity") or "Common")
+    local rank = TIER_RANK[rarity] or 0
     local isStory = false
     local okSt, st = pcall(Osi.IsStoryItem, itemGuid)
     if okSt and st == 1 then isStory = true end
@@ -146,7 +154,7 @@ local function GetItemGearInfo(itemGuid)
         kind = "gear",
         category = category,
         rank = rank,
-        rarity = stat.Rarity or "Common",
+        rarity = rarity,
         statId = sid,
         isStory = isStory,
         guid = itemGuid,
@@ -721,32 +729,47 @@ end
 -- =========================================================
 -- Inventory Event Listeners & Session Bootstrap
 -- =========================================================
-Ext.Osiris.RegisterListener("AddedTo", 3, "after", function(itemGuid, containerGuid, _)
-    pcall(function()
-        if not containerGuid or containerGuid == "" then return end
-        local cTpl = GetItemTemplateGuid(containerGuid)
-        if cTpl == FUSION_BOX_TPL then
-            if pendingFusion[containerGuid] then return end
-            pendingFusion[containerGuid] = true
-            Ext.Timer.WaitFor(180, function()
-                pendingFusion[containerGuid] = nil
-                ProcessFusionBox(containerGuid)
-            end)
-        elseif cTpl == UPGRADE_BOX_TPL then
-            -- Remember first gear dropped into an empty-of-gear upgrade box
-            if not firstGearByBox[containerGuid] then
-                local info = GetItemGearInfo(itemGuid)
-                if info.kind == "gear" then
-                    firstGearByBox[containerGuid] = itemGuid
-                end
+local function OnItemEnteredContainer(itemGuid, containerGuid)
+    if not containerGuid or containerGuid == "" then return end
+    local cTpl = GetItemTemplateGuid(containerGuid)
+    if cTpl == FUSION_BOX_TPL then
+        if pendingFusion[containerGuid] then return end
+        pendingFusion[containerGuid] = true
+        Ext.Timer.WaitFor(180, function()
+            pendingFusion[containerGuid] = nil
+            ProcessFusionBox(containerGuid)
+        end)
+    elseif cTpl == UPGRADE_BOX_TPL then
+        -- Remember first gear dropped into an empty-of-gear upgrade box
+        if not firstGearByBox[containerGuid] then
+            local info = GetItemGearInfo(itemGuid)
+            if info.kind == "gear" then
+                firstGearByBox[containerGuid] = itemGuid
             end
-            if pendingUpgrade[containerGuid] then return end
-            pendingUpgrade[containerGuid] = true
-            Ext.Timer.WaitFor(180, function()
-                pendingUpgrade[containerGuid] = nil
-                ProcessUpgradeBox(containerGuid)
-            end)
         end
+        if pendingUpgrade[containerGuid] then return end
+        pendingUpgrade[containerGuid] = true
+        Ext.Timer.WaitFor(180, function()
+            pendingUpgrade[containerGuid] = nil
+            ProcessUpgradeBox(containerGuid)
+        end)
+    end
+end
+
+Ext.Osiris.RegisterListener("AddedTo", 3, "after", function(itemGuid, containerGuid, _)
+    pcall(OnItemEnteredContainer, itemGuid, containerGuid)
+end)
+
+Ext.Entity.Subscribe("InventoryMember", function(ent)
+    pcall(function()
+        if not ent or not ent.Uuid or not ent.InventoryMember then return end
+        local inv = ent.InventoryMember.Inventory
+        if not inv or not inv.InventoryIsOwned or not inv.InventoryIsOwned.Owner then return end
+        local ownerEnt = inv.InventoryIsOwned.Owner
+        if not ownerEnt or not ownerEnt.Uuid then return end
+        local containerGuid = ownerEnt.Uuid.EntityUuid
+        local itemGuid = ent.Uuid.EntityUuid
+        OnItemEnteredContainer(itemGuid, containerGuid)
     end)
 end)
 
