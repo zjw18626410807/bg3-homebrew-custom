@@ -1,0 +1,276 @@
+{
+  "Order": [
+    {
+      "UUID": "396c5966-09b0-40a1-af3f-93a5e9ce71c0",
+      "Name": "CommunityLibrary"
+    },
+    {
+      "UUID": "26922ba9-6018-5252-075d-7ff2ba6ed879",
+      "Name": "ImpUI (ImprovedUI)"
+    },
+    {
+      "UUID": "f97b43be-7398-4ea5-8fe2-be7eb3d4b5ca",
+      "Name": "VolitionCabinet"
+    },
+    {
+      "UUID": "755a8a72-407f-4f0d-9a33-274ac0f0b53d",
+      "Name": "Mod Configuration Menu"
+    },
+    {
+      "UUID": "5d1bd6cb-6361-45ef-b20c-d997acfba822",
+      "Name": "AahzLib"
+    },
+    {
+      "UUID": "dd19db12-96c0-4bca-9ef6-e8d733801d23",
+      "Name": "VFX_Library_SHV"
+    },
+    {
+      "UUID": "f51ce3e4-fe0d-42e8-a4f1-b7234c9b7e9c",
+      "Name": "VFX_Vault_SHV"
+    },
+    {
+      "UUID": "a2c4b0fc-e745-41df-81b7-fa53950d86a0",
+      "Name": "Expansion"
+    },
+    {
+      "UUID": "20c00910-53ee-907c-6ece-957441bf8ce3",
+      "Name": "DawnstarsArcaneSpells"
+    },
+    {
+      "UUID": "f9fdd8af-7637-a542-ee3e-f7e182a41ca3",
+      "Name": "Dawnstar's Grimoire"
+    },
+    {
+      "UUID": "6ab03096-6cb0-fd00-ac8f-8776a95133da",
+      "Name": "Dawnstar's Necromancy Spells"
+    },
+    {
+      "UUID": "19caa3a3-25c3-0c0d-9509-1ae390eaa972",
+      "Name": "Telekinetic Spells"
+    },
+    {
+      "UUID": "777d21b5-c6ad-80d6-96ac-2dd80c879fcc",
+      "Name": "Water Spells"
+    },
+    {
+      "UUID": "17b43d6c-0e70-49fb-a0c0-72e9481d03b4",
+      "Name": "NatureWitchCHS"
+    },
+    {
+      "UUID": "288d0166-79c3-1ffc-d827-5261411c0ad2",
+      "Name": "DawnstarsPsychicWeapons"
+    },
+    {
+      "UUID": "e7a1c342-5d8f-4b91-a204-22037c0de777",
+      "Name": "DawnstarsPsychicWeapons CHS"
+    },
+    {
+      "UUID": "5b5ad5b6-ce37-4a63-8dea-a1fee4cee156",
+      "Name": "EasyCheat"
+    },
+    {
+      "UUID": "16b5fbb6-72fe-4a08-814a-87a9fc0b14bc",
+      "Name": "Configurable Party Limit"
+    },
+    {
+      "UUID": "876e6daf-f854-4c92-9a7a-4aea9e42053e",
+      "Name": "MCM-金币调整-GoldAdjuster"
+    },
+    {
+      "UUID": "d39e1361-f507-4b50-8b87-2d3922570c6e",
+      "Name": "EnemyStats"
+    },
+    {
+      "UUID": "b3ba01c6-b385-416f-9bbe-7ad7f6a256f0",
+      "Name": "Configurable movement speed"
+    },
+    {
+      "UUID": "310ba0c7-374e-4e56-8c42-b7c7ad3a38b0",
+      "Name": "Fix Stragglers"
+    },
+    {
+      "UUID": "c72d9f6a-a6e4-48b1-98c0-0ecdc7c31cf7",
+      "Name": "Mark Book As Read"
+    },
+    {
+      "UUID": "391ebb1f-c243-c5c6-6024-7ac8f9289780",
+      "Name": "Simple Sorting Bags"
+    },
+    {
+      "UUID": "a2f25ffd-0c2f-4673-ad5d-bbe783e95564",
+      "Name": "CPCCE"
+    },
+    {
+      "UUID": "dc79d211-7095-4759-b64a-6df30fc3cf0d",
+      "Name": "NoInspCap"
+    },
+    {
+      "UUID": "f156d3b1-bfa6-bc7e-aae7-4fe024cdc46c",
+      "Name": "Speak With Dead Unlimited"
+    },
+    {
+      "UUID": "82c1f53b-5ed3-4e2e-95f5-f84ca6ff0c81",
+      "Name": "Transmog Enhanced Revamped"
+    },
+    {
+      "UUID": "a669cf0b-926c-4d50-988d-59bc089a0df2",
+      "Name": "FaerunColors"
+    },
+    {
+      "UUID": "304dea97-faed-44d4-a39c-66d2824b5b35",
+      "Name": "BetterMapAssets"
+    },
+    {
+      "UUID": "02ffe10e-ac53-8877-a3d5-3098fdbb8f5b",
+      "Name": "Better Map"
+    },
+    {
+      "UUID": "92613a09-b6f4-20cc-32fa-d2449777b5ea",
+      "Name": "Clear Map No Grid Only"
+    },
+    {
+      "UUID": "1186f940-7338-fe24-6649-aff698541b7f",
+      "Name": "Better Target Info"
+    },
+    {
+      "UUID": "cb42bc3a-f1d2-7d9d-16a2-2800154f099a",
+      "Name": "Better Containers"
+    },
+    {
+      "UUID": "f9dd909a-3607-f8e1-da13-b795884f68b5",
+      "Name": "Better Context Menu"
+    },
+    {
+      "UUID": "d9582df8-6eef-a756-117f-965e22007ff6",
+      "Name": "Better Topbar"
+    },
+    {
+      "UUID": "1e649013-e371-953e-3839-07f02fe1cffa",
+      "Name": "Dynamic Sidebar"
+    },
+    {
+      "UUID": "78f36b61-5c72-0eb4-0b7b-45f0adfd5999",
+      "Name": "AdvancedCharacterSheet"
+    },
+    {
+      "UUID": "4bf2fe07-c5b6-bdf9-fd1c-dff83851dcc8",
+      "Name": "Better Tooltips for Heavy Weapons RAW"
+    },
+    {
+      "UUID": "b8efd00b-375b-5f97-e28f-c33d3ef7311a",
+      "Name": "EnhancedWorldTooltips"
+    },
+    {
+      "UUID": "0e6b886d-c51f-75fb-f9bd-cf9c0c363c5b",
+      "Name": "Damage Preview"
+    },
+    {
+      "UUID": "b129fbc3-cd0c-4640-a49b-09b85b4403b3",
+      "Name": "显示状态免疫"
+    },
+    {
+      "UUID": "c6d0164d-6ae7-ff37-492c-26b0482b2475",
+      "Name": "Normal Half Illithid"
+    },
+    {
+      "UUID": "e8c6faa2-6f45-42f6-9529-4188dcd70f14",
+      "Name": "WrinkleMapeSmoothn"
+    },
+    {
+      "UUID": "8c611d4b-75d9-40eb-ad61-15f898396e12",
+      "Name": "Faces of Faerûn"
+    },
+    {
+      "UUID": "ef0fb0e3-a4e1-4672-84b3-bc63260e12af",
+      "Name": "Vemperen's Other Heads"
+    },
+    {
+      "UUID": "dee6dde4-f9f5-456b-b7e3-5ac2eb87f87d",
+      "Name": "Ellian's Heads"
+    },
+    {
+      "UUID": "da0b99ca-4406-49c1-bef9-3a08621280a2",
+      "Name": "Tav's Hair Salon - Tav's Hairpack"
+    },
+    {
+      "UUID": "e8766cb7-3791-4fd9-ba47-1ff7880082d8",
+      "Name": "Hairstyles of Faerun"
+    },
+    {
+      "UUID": "1fd44eaf-a4d2-4de4-9560-51a0c8a63987",
+      "Name": "Silver's Hair Pack"
+    },
+    {
+      "UUID": "525600ac-ca07-4745-a5bc-0a620975e2f3",
+      "Name": "ASTRL Hair Color Supplement"
+    },
+    {
+      "UUID": "4d200a02-3fb7-48b8-bff3-bf7bb9df00c2",
+      "Name": "P4_Eye_Colours"
+    },
+    {
+      "UUID": "486d1526-3505-4b09-9790-0f6a60f5ac0f",
+      "Name": "HomeBrew - Comprehensive Reworks"
+    },
+    {
+      "UUID": "ceffe312-1ab7-4874-80d5-2c23232a9161",
+      "Name": "HomeBrewComprehensiveReworksCHS-pir"
+    },
+    {
+      "UUID": "af330e86-7335-b20c-ce70-6df8539d4597",
+      "Name": "Fade's Equipment Distribution AIO"
+    },
+    {
+      "UUID": "18e49fd9-725f-4d4b-ae0e-83af8ce8c381",
+      "Name": "HomeBrew - GraphicFade's Items Patch (All in One Edition)"
+    },
+    {
+      "UUID": "b4c8e120-9a3f-4d72-8f11-16301c0de888",
+      "Name": "HomeBrew - GraphicFade's Items Patch CHS"
+    },
+    {
+      "UUID": "74a00bb6-b29e-497d-8410-2307ceb876fe",
+      "Name": "HomeBrew - Comprehensive Reworks (Addon - Fades Randomized Loot)"
+    },
+    {
+      "UUID": "f9d2a718-3c6b-4e05-b841-9052d0010001",
+      "Name": "HomeBrew Enemy Random Drops"
+    },
+    {
+      "UUID": "6324f71c-80f2-6c13-b2e8-1c3441fa6072",
+      "Name": "Extra encounters and Minibosses"
+    },
+    {
+      "UUID": "5e215b73-7940-40a4-bd91-3e7918379597",
+      "Name": "ExtraencountersandMinibosses-chs"
+    },
+    {
+      "UUID": "1504a1b3-0934-8264-9e12-ed0f4ceecdde",
+      "Name": "D20Initiative"
+    },
+    {
+      "UUID": "a451d55c-5684-447d-8c36-26243724a4ba",
+      "Name": "ParryingWeaponsHomeBrew"
+    },
+    {
+      "UUID": "13baaf63-8735-4ad7-8bba-a9ac13fec7fa",
+      "Name": "TitansGrip"
+    },
+    {
+      "UUID": "92af0ebd-a04c-4e9c-8306-b947aac4c127",
+      "Name": "Carry Weight Increased 9000"
+    },
+    {
+      "UUID": "26e7658b-ae40-46f2-b032-405e2fb09719",
+      "Name": "ProgressionPreview"
+    },
+    {
+      "UUID": "67fbbd53-7c7d-4cfa-9409-6d737b4d92a9",
+      "Name": "CompatibilityFramework"
+    },
+    {
+      "UUID": "805ec0c4-7e1f-4cf6-8e84-c991fb66fe93",
+      "Name": "Choose Your Starting Gear"
+    }
+  ]
+}

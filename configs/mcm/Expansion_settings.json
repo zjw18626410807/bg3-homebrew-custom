@@ -1,0 +1,57 @@
+{
+    "Levels": {
+        "DisableXPDataModification": false,
+        "HpPerLevel20+": false,
+        "Level1": 100,
+        "Level10": 4000,
+        "Level11": 4500,
+        "Level12": 5000,
+        "Level13": 5500,
+        "Level14": 6000,
+        "Level15": 6500,
+        "Level16": 7000,
+        "Level17": 7500,
+        "Level18": 8000,
+        "Level19": 8500,
+        "Level2": 200,
+        "Level20+": 8000,
+        "Level3": 500,
+        "Level4": 900,
+        "Level5": 1500,
+        "Level6": 2000,
+        "Level7": 2500,
+        "Level8": 3000,
+        "Level9": 3500,
+        "MaxLevel": 20
+    },
+    "boons": {
+        "BaseClassEpicBoons": true,
+        "CustomClassEpicBoons": true
+    },
+    "feats": {
+        "BaseClassFeatSelection": true,
+        "BaseClassFeats": "Every Level",
+        "CustomClassFeatSelection": true,
+        "CustomClassFeats": "Every Level"
+    },
+    "misc": {
+        "ExpansionBladesinger": false,
+        "ExpansionBladesingerIcon": false,
+        "Sorcerer11thSubclass": false,
+        "WizardBladesinger": false
+    },
+    "optional_features": {
+        "Barbarian": true,
+        "Bard": true,
+        "Cleric": true,
+        "Druid": true,
+        "Fighter": true,
+        "Monk": true,
+        "Paladin": true,
+        "Ranger": true,
+        "Rogue": true,
+        "Sorcerer": true,
+        "Warlock": true,
+        "Wizard": true
+    }
+}

@@ -1,0 +1,1004 @@
+{
+  "SchemaVersion": 1,
+  "ModName": "HomeBrew 难度与平衡",
+  "Tabs": [
+    {
+      "TabId": "home",
+      "TabName": "首页",
+      "Sections": [
+        {
+          "SectionId": "difficulty_preset",
+          "SectionName": "难度预设",
+          "Settings": [
+            {
+              "Id": "hb_difficulty_preset",
+              "Name": "难度预设",
+              "Type": "enum",
+              "Default": "Default",
+              "Tooltip": "选择难度预设方案。",
+              "Description": "自动配置生命值、行动资源与属性加值以匹配所选预设。\n\n预设概览：\nDefault（默认）：适合大多数玩家及初次体验 HomeBrew 的玩家。\nHard（困难）：更具挑战性的难度，适合熟悉 HomeBrew 机制的玩家。\nVery Hard（极难）：更加严苛的挑战，适合精通 HomeBrew 机制的玩家。\nUltra Hard（超难）：极限挑战，大幅提升敌人坦度与属性。\nHellBrew（地狱酿）：地狱级挑战，敌人同时获得高血量、高属性与额外行动资源。\nExpanded Party Size (Default)：专为 4 人以上扩编队伍设计的标准难度。\nExpanded Party Size (Hard)：专为 4 人以上扩编队伍设计的高难挑战。\nExpanded Party Size (Raid)：专为 4 人以上扩编队伍设计的团队副本级极限挑战。\nMaximum Difficulty（最高难度）：所有选项拉到极限——原则上并非为了让你通关而设计。\nEndurance（持久战）：双方生命值与行动资源均大幅提升的拉锯战体验。\nCustom（自定义）：手动自由配置每一项参数。",
+              "Options": {
+                "Choices": [
+                  "Default",
+                  "Hard",
+                  "Very Hard",
+                  "Ultra Hard",
+                  "HellBrew",
+                  "Expanded Party Size (Default)",
+                  "Expanded Party Size (Hard)",
+                  "Expanded Party Size (Raid)",
+                  "Maximum Difficulty",
+                  "Endurance",
+                  "Custom"
+                ],
+                "Dynamic": true
+              }
+            }
+          ]
+        },
+        {
+          "SectionId": "hb_mcm_internal_state",
+          "SectionName": "战役内部状态（隐藏）",
+          "VisibleIf": {
+            "Conditions": [
+              {
+                "SettingId": "hb_mcm_campaign_active",
+                "Operator": "==",
+                "ExpectedValue": true
+              },
+              {
+                "SettingId": "hb_mcm_campaign_active",
+                "Operator": "==",
+                "ExpectedValue": false
+              }
+            ]
+          },
+          "Settings": [
+            {
+              "Id": "hb_mcm_campaign_active",
+              "Name": "战役可用状态（内部）",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "HomeBrew MCM 内部可见性状态（不可手动编辑）。"
+            }
+          ]
+        }
+      ],
+      "VisibleIf": {
+        "Conditions": [
+          {
+            "SettingId": "hb_mcm_campaign_active",
+            "Operator": "==",
+            "ExpectedValue": true
+          }
+        ]
+      }
+    },
+    {
+      "TabId": "npc_hit_points",
+      "TabName": "NPC 生命值",
+      "Sections": [
+        {
+          "SectionId": "npc_hp_normal_encounters",
+          "SectionName": "普通遭遇（小怪）",
+          "Settings": [
+            {
+              "Id": "hb_hp_mode_normal",
+              "Name": "生命值倍率档位",
+              "Type": "enum",
+              "Default": "Standard",
+              "Tooltip": "选择普通遭遇 NPC的生命值成长曲线。",
+              "Description": "调整普通遭遇 NPC随等级增长的生命值倍率曲线。",
+              "Options": {
+                "Choices": [
+                  "Standard",
+                  "Formidable",
+                  "Extreme",
+                  "Overwhelming",
+                  "Nightmare",
+                  "Infernal",
+                  "Titanic",
+                  "Legendary",
+                  "Ascendant",
+                  "Impossible"
+                ]
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        },
+        {
+          "SectionId": "npc_hp_dangerous_encounters",
+          "SectionName": "危险遭遇（精英）",
+          "Settings": [
+            {
+              "Id": "hb_hp_mode_dangerous",
+              "Name": "生命值倍率档位",
+              "Type": "enum",
+              "Default": "Standard",
+              "Tooltip": "选择危险遭遇 NPC的生命值成长曲线。",
+              "Description": "调整危险遭遇 NPC随等级增长的生命值倍率曲线。",
+              "Options": {
+                "Choices": [
+                  "Standard",
+                  "Formidable",
+                  "Extreme",
+                  "Overwhelming",
+                  "Nightmare",
+                  "Infernal",
+                  "Titanic",
+                  "Legendary",
+                  "Ascendant",
+                  "Impossible"
+                ]
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        },
+        {
+          "SectionId": "npc_hp_fatal_encounters",
+          "SectionName": "致命遭遇（Boss）",
+          "Settings": [
+            {
+              "Id": "hb_hp_mode_fatal",
+              "Name": "生命值倍率档位",
+              "Type": "enum",
+              "Default": "Standard",
+              "Tooltip": "选择致命遭遇（Boss）的生命值成长曲线。",
+              "Description": "调整致命遭遇（Boss）随等级增长的生命值倍率曲线。",
+              "Options": {
+                "Choices": [
+                  "Standard",
+                  "Formidable",
+                  "Extreme",
+                  "Overwhelming",
+                  "Nightmare",
+                  "Infernal",
+                  "Titanic",
+                  "Legendary",
+                  "Ascendant",
+                  "Impossible"
+                ]
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        }
+      ],
+      "VisibleIf": {
+        "Conditions": [
+          {
+            "SettingId": "hb_difficulty_preset",
+            "Operator": "==",
+            "ExpectedValue": "Custom"
+          },
+          {
+            "SettingId": "hb_mcm_campaign_active",
+            "Operator": "==",
+            "ExpectedValue": true
+          }
+        ]
+      }
+    },
+    {
+      "TabId": "npc_resources",
+      "TabName": "NPC 行动资源",
+      "Sections": [
+        {
+          "SectionId": "npc_resources_normal_encounters",
+          "SectionName": "普通遭遇（小怪）",
+          "Settings": [
+            {
+              "Id": "hb_res_normal_actions",
+              "Name": "行动点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇 NPC每回合额外获得的行动点数量。",
+              "Description": "每增加 1 点，普通遭遇 NPC每回合额外获得 1 点行动点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            },
+            {
+              "Id": "hb_res_normal_bonusactions",
+              "Name": "附赠行动点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇 NPC每回合额外获得的附赠行动点数量。",
+              "Description": "每增加 1 点，普通遭遇 NPC每回合额外获得 1 点附赠行动点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            },
+            {
+              "Id": "hb_res_normal_reactions",
+              "Name": "反应动作点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇 NPC每回合额外获得的反应动作点数量。",
+              "Description": "每增加 1 点，普通遭遇 NPC每回合额外获得 1 点反应动作点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        },
+        {
+          "SectionId": "npc_resources_dangerous_encounters",
+          "SectionName": "危险遭遇（精英）",
+          "Settings": [
+            {
+              "Id": "hb_res_dangerous_actions",
+              "Name": "行动点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇 NPC每回合额外获得的行动点数量。",
+              "Description": "每增加 1 点，危险遭遇 NPC每回合额外获得 1 点行动点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            },
+            {
+              "Id": "hb_res_dangerous_bonusactions",
+              "Name": "附赠行动点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇 NPC每回合额外获得的附赠行动点数量。",
+              "Description": "每增加 1 点，危险遭遇 NPC每回合额外获得 1 点附赠行动点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            },
+            {
+              "Id": "hb_res_dangerous_reactions",
+              "Name": "反应动作点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇 NPC每回合额外获得的反应动作点数量。",
+              "Description": "每增加 1 点，危险遭遇 NPC每回合额外获得 1 点反应动作点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        },
+        {
+          "SectionId": "npc_resources_fatal_encounters",
+          "SectionName": "致命遭遇（Boss）",
+          "Settings": [
+            {
+              "Id": "hb_res_fatal_actions",
+              "Name": "行动点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）每回合额外获得的行动点数量。",
+              "Description": "每增加 1 点，致命遭遇（Boss）每回合额外获得 1 点行动点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            },
+            {
+              "Id": "hb_res_fatal_bonusactions",
+              "Name": "附赠行动点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）每回合额外获得的附赠行动点数量。",
+              "Description": "每增加 1 点，致命遭遇（Boss）每回合额外获得 1 点附赠行动点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            },
+            {
+              "Id": "hb_res_fatal_reactions",
+              "Name": "反应动作点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）每回合额外获得的反应动作点数量。",
+              "Description": "每增加 1 点，致命遭遇（Boss）每回合额外获得 1 点反应动作点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        }
+      ],
+      "VisibleIf": {
+        "Conditions": [
+          {
+            "SettingId": "hb_difficulty_preset",
+            "Operator": "==",
+            "ExpectedValue": "Custom"
+          },
+          {
+            "SettingId": "hb_mcm_campaign_active",
+            "Operator": "==",
+            "ExpectedValue": true
+          }
+        ]
+      }
+    },
+    {
+      "TabId": "npc_stats",
+      "TabName": "NPC 属性加值",
+      "Sections": [
+        {
+          "SectionId": "npc_rolls_normal_encounters",
+          "SectionName": "普通遭遇（小怪）",
+          "Settings": [
+            {
+              "Id": "hb_stats_prof_AC",
+              "Name": "用熟练加值替代固定 AC 加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定护甲等级（AC）滑块数值。",
+              "Description": "启用后，普通遭遇 NPC将获得等同于自身熟练加值的护甲等级（AC）加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_AC",
+              "Name": "护甲等级（AC）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇的护甲等级（AC）加成。",
+              "Description": "每增加 1 点，普通遭遇 NPC获得 +1 护甲等级（AC）。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_Attack",
+              "Name": "用熟练加值替代固定攻击加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定攻击检定滑块数值。",
+              "Description": "启用后，普通遭遇 NPC将获得等同于自身熟练加值的攻击检定加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_Attack",
+              "Name": "攻击检定加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇的攻击检定加成。",
+              "Description": "每增加 1 点，普通遭遇 NPC获得 +1 攻击检定。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_Damage",
+              "Name": "用熟练加值替代固定伤害加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定伤害滑块数值。",
+              "Description": "启用后，普通遭遇 NPC将获得等同于自身熟练加值的伤害加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_Damage",
+              "Name": "伤害加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇的伤害加成。",
+              "Description": "每增加 1 点，普通遭遇 NPC获得 +1 伤害。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_DamageResistance",
+              "Name": "用熟练加值替代固定减伤加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定伤害减免滑块数值。",
+              "Description": "启用后，普通遭遇 NPC将获得等同于自身熟练加值的伤害减免加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_DamageResistance",
+              "Name": "伤害减免（DR）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇的伤害减免加成。",
+              "Description": "每增加 1 点，普通遭遇 NPC获得 +1 伤害减免。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_Saves",
+              "Name": "用熟练加值替代固定豁免加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定豁免检定滑块数值。",
+              "Description": "启用后，普通遭遇 NPC将获得等同于自身熟练加值的豁免检定加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_Saves",
+              "Name": "豁免检定加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇的豁免检定加成。",
+              "Description": "每增加 1 点，普通遭遇 NPC获得 +1 豁免检定。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_SaveDC",
+              "Name": "用熟练加值替代固定法术 DC 加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定法术豁免难度（DC）滑块数值。",
+              "Description": "启用后，普通遭遇 NPC将获得等同于自身熟练加值的法术豁免难度（DC）加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_SaveDC",
+              "Name": "法术豁免难度（DC）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置普通遭遇的法术豁免难度（DC）加成。",
+              "Description": "每增加 1 点，普通遭遇 NPC获得 +1 法术豁免难度（DC）。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        },
+        {
+          "SectionId": "npc_rolls_dangerous_encounters",
+          "SectionName": "危险遭遇（精英）",
+          "Settings": [
+            {
+              "Id": "hb_stats_prof_dangerous_AC",
+              "Name": "用熟练加值替代固定 AC 加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定护甲等级（AC）滑块数值。",
+              "Description": "启用后，危险遭遇 NPC将获得等同于自身熟练加值的护甲等级（AC）加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_dangerous_AC",
+              "Name": "护甲等级（AC）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇的护甲等级（AC）加成。",
+              "Description": "每增加 1 点，危险遭遇 NPC获得 +1 护甲等级（AC）。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_dangerous_Attack",
+              "Name": "用熟练加值替代固定攻击加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定攻击检定滑块数值。",
+              "Description": "启用后，危险遭遇 NPC将获得等同于自身熟练加值的攻击检定加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_dangerous_Attack",
+              "Name": "攻击检定加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇的攻击检定加成。",
+              "Description": "每增加 1 点，危险遭遇 NPC获得 +1 攻击检定。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_dangerous_Damage",
+              "Name": "用熟练加值替代固定伤害加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定伤害滑块数值。",
+              "Description": "启用后，危险遭遇 NPC将获得等同于自身熟练加值的伤害加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_dangerous_Damage",
+              "Name": "伤害加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇的伤害加成。",
+              "Description": "每增加 1 点，危险遭遇 NPC获得 +1 伤害。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_dangerous_DamageResistance",
+              "Name": "用熟练加值替代固定减伤加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定伤害减免滑块数值。",
+              "Description": "启用后，危险遭遇 NPC将获得等同于自身熟练加值的伤害减免加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_dangerous_DamageResistance",
+              "Name": "伤害减免（DR）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇的伤害减免加成。",
+              "Description": "每增加 1 点，危险遭遇 NPC获得 +1 伤害减免。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_dangerous_Saves",
+              "Name": "用熟练加值替代固定豁免加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定豁免检定滑块数值。",
+              "Description": "启用后，危险遭遇 NPC将获得等同于自身熟练加值的豁免检定加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_dangerous_Saves",
+              "Name": "豁免检定加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇的豁免检定加成。",
+              "Description": "每增加 1 点，危险遭遇 NPC获得 +1 豁免检定。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_dangerous_SaveDC",
+              "Name": "用熟练加值替代固定法术 DC 加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定法术豁免难度（DC）滑块数值。",
+              "Description": "启用后，危险遭遇 NPC将获得等同于自身熟练加值的法术豁免难度（DC）加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_dangerous_SaveDC",
+              "Name": "法术豁免难度（DC）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置危险遭遇的法术豁免难度（DC）加成。",
+              "Description": "每增加 1 点，危险遭遇 NPC获得 +1 法术豁免难度（DC）。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        },
+        {
+          "SectionId": "npc_rolls_fatal_encounters",
+          "SectionName": "致命遭遇（Boss）",
+          "Settings": [
+            {
+              "Id": "hb_stats_prof_fatal_AC",
+              "Name": "用熟练加值替代固定 AC 加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定护甲等级（AC）滑块数值。",
+              "Description": "启用后，致命遭遇（Boss）将获得等同于自身熟练加值的护甲等级（AC）加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_fatal_AC",
+              "Name": "护甲等级（AC）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）的护甲等级（AC）加成。",
+              "Description": "每增加 1 点，致命遭遇（Boss）获得 +1 护甲等级（AC）。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_fatal_Attack",
+              "Name": "用熟练加值替代固定攻击加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定攻击检定滑块数值。",
+              "Description": "启用后，致命遭遇（Boss）将获得等同于自身熟练加值的攻击检定加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_fatal_Attack",
+              "Name": "攻击检定加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）的攻击检定加成。",
+              "Description": "每增加 1 点，致命遭遇（Boss）获得 +1 攻击检定。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_fatal_Damage",
+              "Name": "用熟练加值替代固定伤害加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定伤害滑块数值。",
+              "Description": "启用后，致命遭遇（Boss）将获得等同于自身熟练加值的伤害加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_fatal_Damage",
+              "Name": "伤害加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）的伤害加成。",
+              "Description": "每增加 1 点，致命遭遇（Boss）获得 +1 伤害。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_fatal_DamageResistance",
+              "Name": "用熟练加值替代固定减伤加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定伤害减免滑块数值。",
+              "Description": "启用后，致命遭遇（Boss）将获得等同于自身熟练加值的伤害减免加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_fatal_DamageResistance",
+              "Name": "伤害减免（DR）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）的伤害减免加成。",
+              "Description": "每增加 1 点，致命遭遇（Boss）获得 +1 伤害减免。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_fatal_Saves",
+              "Name": "用熟练加值替代固定豁免加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定豁免检定滑块数值。",
+              "Description": "启用后，致命遭遇（Boss）将获得等同于自身熟练加值的豁免检定加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_fatal_Saves",
+              "Name": "豁免检定加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）的豁免检定加成。",
+              "Description": "每增加 1 点，致命遭遇（Boss）获得 +1 豁免检定。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_stats_prof_fatal_SaveDC",
+              "Name": "用熟练加值替代固定法术 DC 加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定法术豁免难度（DC）滑块数值。",
+              "Description": "启用后，致命遭遇（Boss）将获得等同于自身熟练加值的法术豁免难度（DC）加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_stats_fatal_SaveDC",
+              "Name": "法术豁免难度（DC）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置致命遭遇（Boss）的法术豁免难度（DC）加成。",
+              "Description": "每增加 1 点，致命遭遇（Boss）获得 +1 法术豁免难度（DC）。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            }
+          ],
+          "Options": {
+            "IsCollapsible": true
+          }
+        }
+      ],
+      "VisibleIf": {
+        "Conditions": [
+          {
+            "SettingId": "hb_difficulty_preset",
+            "Operator": "==",
+            "ExpectedValue": "Custom"
+          },
+          {
+            "SettingId": "hb_mcm_campaign_active",
+            "Operator": "==",
+            "ExpectedValue": true
+          }
+        ]
+      }
+    },
+    {
+      "TabId": "player_hit_points",
+      "TabName": "玩家生命值",
+      "Sections": [
+        {
+          "SectionId": "player_hit_points_settings",
+          "SectionName": "详细设置",
+          "Settings": [
+            {
+              "Id": "hb_player_hp_mode",
+              "Name": "生命值倍数",
+              "Type": "enum",
+              "Default": "Normal",
+              "Tooltip": "选择玩家角色的生命值倍数。",
+              "Description": "按选定倍数直接倍率提升玩家角色的最大生命值。",
+              "Options": {
+                "Choices": [
+                  "Normal",
+                  "Doubled",
+                  "Tripled",
+                  "Quadrupled",
+                  "Quintupled"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "VisibleIf": {
+        "Conditions": [
+          {
+            "SettingId": "hb_difficulty_preset",
+            "Operator": "==",
+            "ExpectedValue": "Custom"
+          },
+          {
+            "SettingId": "hb_mcm_campaign_active",
+            "Operator": "==",
+            "ExpectedValue": true
+          }
+        ]
+      }
+    },
+    {
+      "TabId": "player_resources",
+      "TabName": "玩家行动资源",
+      "Sections": [
+        {
+          "SectionId": "player_resources_settings",
+          "SectionName": "详细设置",
+          "Settings": [
+            {
+              "Id": "hb_player_res_actions",
+              "Name": "行动点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色每回合额外获得的行动点数量。",
+              "Description": "每增加 1 点，玩家角色每回合额外获得 1 点行动点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            },
+            {
+              "Id": "hb_player_res_bonusactions",
+              "Name": "附赠行动点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色每回合额外获得的附赠行动点数量。",
+              "Description": "每增加 1 点，玩家角色每回合额外获得 1 点附赠行动点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            },
+            {
+              "Id": "hb_player_res_reactions",
+              "Name": "反应动作点加成",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色每回合额外获得的反应动作点数量。",
+              "Description": "每增加 1 点，玩家角色每回合额外获得 1 点反应动作点。",
+              "Options": {
+                "Min": 0,
+                "Max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "VisibleIf": {
+        "Conditions": [
+          {
+            "SettingId": "hb_difficulty_preset",
+            "Operator": "==",
+            "ExpectedValue": "Custom"
+          },
+          {
+            "SettingId": "hb_mcm_campaign_active",
+            "Operator": "==",
+            "ExpectedValue": true
+          }
+        ]
+      }
+    },
+    {
+      "TabId": "player_stats",
+      "TabName": "玩家属性加值",
+      "Sections": [
+        {
+          "SectionId": "player_stats_settings",
+          "SectionName": "详细设置",
+          "Settings": [
+            {
+              "Id": "hb_player_stats_prof_AC",
+              "Name": "用熟练加值替代固定 AC 加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定护甲等级（AC）滑块数值。",
+              "Description": "启用后，玩家角色将获得等同于自身熟练加值的护甲等级（AC）加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_player_stats_AC",
+              "Name": "护甲等级（AC）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色的护甲等级（AC）加成。",
+              "Description": "每增加 1 点，玩家角色获得 +1 护甲等级（AC）。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_player_stats_prof_Attack",
+              "Name": "用熟练加值替代固定攻击加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定攻击检定滑块数值。",
+              "Description": "启用后，玩家角色将获得等同于自身熟练加值的攻击检定加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_player_stats_Attack",
+              "Name": "攻击检定加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色的攻击检定加成。",
+              "Description": "每增加 1 点，玩家角色获得 +1 攻击检定。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_player_stats_prof_Damage",
+              "Name": "用熟练加值替代固定伤害加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定伤害滑块数值。",
+              "Description": "启用后，玩家角色将获得等同于自身熟练加值的伤害加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_player_stats_Damage",
+              "Name": "伤害加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色的伤害加成。",
+              "Description": "每增加 1 点，玩家角色获得 +1 伤害。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_player_stats_prof_DamageResistance",
+              "Name": "用熟练加值替代固定减伤加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定伤害减免滑块数值。",
+              "Description": "启用后，玩家角色将获得等同于自身熟练加值的伤害减免加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_player_stats_DamageResistance",
+              "Name": "伤害减免（DR）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色的伤害减免加成。",
+              "Description": "每增加 1 点，玩家角色获得 +1 伤害减免。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_player_stats_prof_Saves",
+              "Name": "用熟练加值替代固定豁免加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定豁免检定滑块数值。",
+              "Description": "启用后，玩家角色将获得等同于自身熟练加值的豁免检定加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_player_stats_Saves",
+              "Name": "豁免检定加值",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色的豁免检定加成。",
+              "Description": "每增加 1 点，玩家角色获得 +1 豁免检定。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            },
+            {
+              "Id": "hb_player_stats_prof_SaveDC",
+              "Name": "用熟练加值替代固定法术 DC 加值",
+              "Type": "checkbox",
+              "Default": false,
+              "Tooltip": "勾选后将使用生物自身的熟练加值，替代下方的固定法术豁免难度（DC）滑块数值。",
+              "Description": "启用后，玩家角色将获得等同于自身熟练加值的法术豁免难度（DC）加成（会覆盖下方固定数值滑块）。"
+            },
+            {
+              "Id": "hb_player_stats_SaveDC",
+              "Name": "法术豁免难度（DC）",
+              "Type": "slider_int",
+              "Default": 0,
+              "Tooltip": "设置玩家角色的法术豁免难度（DC）加成。",
+              "Description": "每增加 1 点，玩家角色获得 +1 法术豁免难度（DC）。",
+              "Options": {
+                "Min": 0,
+                "Max": 10
+              }
+            }
+          ]
+        }
+      ],
+      "VisibleIf": {
+        "Conditions": [
+          {
+            "SettingId": "hb_difficulty_preset",
+            "Operator": "==",
+            "ExpectedValue": "Custom"
+          },
+          {
+            "SettingId": "hb_mcm_campaign_active",
+            "Operator": "==",
+            "ExpectedValue": true
+          }
+        ]
+      }
+    }
+  ]
+}

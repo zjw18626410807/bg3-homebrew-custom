@@ -1,0 +1,574 @@
+<?xml version='1.0' encoding='utf-8'?>
+<save>
+  <version major="4" minor="8" revision="0" build="700" />
+  <region id="ModuleSettings">
+    <node id="root">
+      <children>
+        <node id="Mods">
+          <children>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="GustavX" />
+              <attribute id="MD5" type="LSString" value="ef3fcba3f3684b3088ad1f9874d4957c" />
+              <attribute id="Name" type="LSString" value="GustavX" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="cb555efe-2d9e-131f-8195-a89329d218ea" />
+              <attribute id="Version64" type="int64" value="145241946983300916" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Honour" />
+              <attribute id="MD5" type="LSString" value="931dacd8b5fd7a7f39330e72432517d2" />
+              <attribute id="Name" type="LSString" value="Honour" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="b77b6210-ac50-4cb1-a3d5-5702fb9c744c" />
+              <attribute id="Version64" type="int64" value="36028797026107188" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="CommunityLibrary" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="CommunityLibrary" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="396c5966-09b0-40a1-af3f-93a5e9ce71c0" />
+              <attribute id="Version64" type="int64" value="72479806502993929" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="ImpUI_26922ba9-6018-5252-075d-7ff2ba6ed879" />
+              <attribute id="MD5" type="LSString" value="37b96058984e75d6245aa0182223c669" />
+              <attribute id="Name" type="LSString" value="ImpUI (ImprovedUI)" />
+              <attribute id="PublishHandle" type="uint64" value="4138213" />
+              <attribute id="UUID" type="guid" value="26922ba9-6018-5252-075d-7ff2ba6ed879" />
+              <attribute id="Version64" type="int64" value="72198331526283346" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="VolitionCabinet" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="VolitionCabinet" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="f97b43be-7398-4ea5-8fe2-be7eb3d4b5ca" />
+              <attribute id="Version64" type="int64" value="38421334321004544" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BG3MCM" />
+              <attribute id="MD5" type="LSString" value="d41d8cd98f00b204e9800998ecf8427e" />
+              <attribute id="Name" type="LSString" value="Mod Configuration Menu" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="755a8a72-407f-4f0d-9a33-274ac0f0b53d" />
+              <attribute id="Version64" type="int64" value="42221246506598400" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="AahzLib" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="AahzLib" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="5d1bd6cb-6361-45ef-b20c-d997acfba822" />
+              <attribute id="Version64" type="int64" value="36169534507319296" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="VFX_Library_SHV" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="VFX_Library_SHV" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="dd19db12-96c0-4bca-9ef6-e8d733801d23" />
+              <attribute id="Version64" type="int64" value="36591749119868928" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="VFX_Vault_SHV" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="VFX_Vault_SHV" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="f51ce3e4-fe0d-42e8-a4f1-b7234c9b7e9c" />
+              <attribute id="Version64" type="int64" value="36169534507319297" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Expansion" />
+              <attribute id="MD5" type="LSString" value="b82ffb7fa301d4d5adbc1cca38177ff9" />
+              <attribute id="Name" type="LSString" value="Expansion" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="a2c4b0fc-e745-41df-81b7-fa53950d86a0" />
+              <attribute id="Version64" type="int64" value="37013963732418564" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="DawnstarsArcaneSpells_20c00910-53ee-907c-6ece-957441bf8ce3" />
+              <attribute id="MD5" type="LSString" value="2ce88e4ad39531708dd2345b4254bfb1" />
+              <attribute id="Name" type="LSString" value="DawnstarsArcaneSpells" />
+              <attribute id="PublishHandle" type="uint64" value="5634124" />
+              <attribute id="UUID" type="guid" value="20c00910-53ee-907c-6ece-957441bf8ce3" />
+              <attribute id="Version64" type="int64" value="36028797018963994" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BloodofWitches_f9fdd8af-7637-a542-ee3e-f7e182a41ca3" />
+              <attribute id="MD5" type="LSString" value="3d6a5522e34b2d711d494b2959bd782a" />
+              <attribute id="Name" type="LSString" value="Dawnstar's Grimoire" />
+              <attribute id="PublishHandle" type="uint64" value="4843154" />
+              <attribute id="UUID" type="guid" value="f9fdd8af-7637-a542-ee3e-f7e182a41ca3" />
+              <attribute id="Version64" type="int64" value="36028797018963993" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="DawnstarsBlackMagicSpells_6ab03096-6cb0-fd00-ac8f-8776a95133da" />
+              <attribute id="MD5" type="LSString" value="1a015b414ae59134a1a7d8231b201f4a" />
+              <attribute id="Name" type="LSString" value="Dawnstar's Necromancy Spells" />
+              <attribute id="PublishHandle" type="uint64" value="5171850" />
+              <attribute id="UUID" type="guid" value="6ab03096-6cb0-fd00-ac8f-8776a95133da" />
+              <attribute id="Version64" type="int64" value="36028797018963985" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="TelekinesisSpells_19caa3a3-25c3-0c0d-9509-1ae390eaa972" />
+              <attribute id="MD5" type="LSString" value="72540afc223800dcdc9b9627ca77277a" />
+              <attribute id="Name" type="LSString" value="Telekinetic Spells" />
+              <attribute id="PublishHandle" type="uint64" value="4956802" />
+              <attribute id="UUID" type="guid" value="19caa3a3-25c3-0c0d-9509-1ae390eaa972" />
+              <attribute id="Version64" type="int64" value="36028797018964007" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="NatureWitch_777d21b5-c6ad-80d6-96ac-2dd80c879fcc" />
+              <attribute id="MD5" type="LSString" value="bf5af799de9319120778fa04396ce4d9" />
+              <attribute id="Name" type="LSString" value="Water Spells" />
+              <attribute id="PublishHandle" type="uint64" value="4602717" />
+              <attribute id="UUID" type="guid" value="777d21b5-c6ad-80d6-96ac-2dd80c879fcc" />
+              <attribute id="Version64" type="int64" value="36028797018964016" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="NatureWitchCHS" />
+              <attribute id="MD5" type="LSString" value="bf5af799de9319120778fa04396ce4d9" />
+              <attribute id="Name" type="LSString" value="NatureWitchCHS" />
+              <attribute id="PublishHandle" type="uint64" value="18446744073709551615" />
+              <attribute id="UUID" type="guid" value="17b43d6c-0e70-49fb-a0c0-72e9481d03b4" />
+              <attribute id="Version64" type="int64" value="36310271995674624" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="DawnstarsPsychicWeapons_288d0166-79c3-1ffc-d827-5261411c0ad2" />
+              <attribute id="MD5" type="LSString" value="304ef911650a9b3a83df6bfb8ea521fb" />
+              <attribute id="Name" type="LSString" value="DawnstarsPsychicWeapons" />
+              <attribute id="PublishHandle" type="uint64" value="5887792" />
+              <attribute id="UUID" type="guid" value="288d0166-79c3-1ffc-d827-5261411c0ad2" />
+              <attribute id="Version64" type="int64" value="36028797018963987" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="DawnstarsPsychicWeapons_CHS" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="DawnstarsPsychicWeapons CHS" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="e7a1c342-5d8f-4b91-a204-22037c0de777" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="EasyCheat" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="EasyCheat" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="5b5ad5b6-ce37-4a63-8dea-a1fee4cee156" />
+              <attribute id="Version64" type="int64" value="72198331526283264" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="ConfigurablePartyLimit" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Configurable Party Limit" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="16b5fbb6-72fe-4a08-814a-87a9fc0b14bc" />
+              <attribute id="Version64" type="int64" value="36028803461414912" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="GoldAdjuster" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="MCM-金币调整-GoldAdjuster" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="876e6daf-f854-4c92-9a7a-4aea9e42053e" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="EnemyStats" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="EnemyStats" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="d39e1361-f507-4b50-8b87-2d3922570c6e" />
+              <attribute id="Version64" type="int64" value="72620543991349248" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Configurable_Run_Speed" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Configurable movement speed" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="b3ba01c6-b385-416f-9bbe-7ad7f6a256f0" />
+              <attribute id="Version64" type="int64" value="144396663052566529" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="FixStragglers" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Fix Stragglers" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="310ba0c7-374e-4e56-8c42-b7c7ad3a38b0" />
+              <attribute id="Version64" type="int64" value="36873224096579584" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Fallen_Mark_As_Read" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Mark Book As Read" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="c72d9f6a-a6e4-48b1-98c0-0ecdc7c31cf7" />
+              <attribute id="Version64" type="int64" value="36591759857287168" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Simple" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Simple Sorting Bags" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="391ebb1f-c243-c5c6-6024-7ac8f9289780" />
+              <attribute id="Version64" type="int64" value="36591759857287168" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="CPCCE_a2f25ffd-0c2f-4673-ad5d-bbe783e95564" />
+              <attribute id="MD5" type="LSString" value="37b96058984e75d6245aa0182223c669" />
+              <attribute id="Name" type="LSString" value="CPCCE" />
+              <attribute id="PublishHandle" type="uint64" value="4202644" />
+              <attribute id="UUID" type="guid" value="a2f25ffd-0c2f-4673-ad5d-bbe783e95564" />
+              <attribute id="Version64" type="int64" value="36310284880576520" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="NoInspCap" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="NoInspCap" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="dc79d211-7095-4759-b64a-6df30fc3cf0d" />
+              <attribute id="Version64" type="int64" value="1" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="SpeakWithDeadUnlimited_f156d3b1-bfa6-bc7e-aae7-4fe024cdc46c" />
+              <attribute id="MD5" type="LSString" value="331042bb699c418cb6e2c623735fb46f" />
+              <attribute id="Name" type="LSString" value="Speak With Dead Unlimited" />
+              <attribute id="PublishHandle" type="uint64" value="5125248" />
+              <attribute id="UUID" type="guid" value="f156d3b1-bfa6-bc7e-aae7-4fe024cdc46c" />
+              <attribute id="Version64" type="int64" value="72057611217797120" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="TransmogEnhanced" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Transmog Enhanced Revamped" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="82c1f53b-5ed3-4e2e-95f5-f84ca6ff0c81" />
+              <attribute id="Version64" type="int64" value="36451022368931840" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="FaerunColors_a669cf0b-926c-4d50-988d-59bc089a0df2" />
+              <attribute id="MD5" type="LSString" value="4acc0d94e4a8a125880c165a84adf839" />
+              <attribute id="Name" type="LSString" value="FaerunColors" />
+              <attribute id="PublishHandle" type="uint64" value="4122086" />
+              <attribute id="UUID" type="guid" value="a669cf0b-926c-4d50-988d-59bc089a0df2" />
+              <attribute id="Version64" type="int64" value="36873236981481482" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BetterMapAssets" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="BetterMapAssets" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="304dea97-faed-44d4-a39c-66d2824b5b35" />
+              <attribute id="Version64" type="int64" value="36310278438125568" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BetterMap_02ffe10e-ac53-8877-a3d5-3098fdbb8f5b" />
+              <attribute id="MD5" type="LSString" value="3ce7344b7d2803f3a36858e6f25bbed1" />
+              <attribute id="Name" type="LSString" value="Better Map" />
+              <attribute id="PublishHandle" type="uint64" value="4214933" />
+              <attribute id="UUID" type="guid" value="02ffe10e-ac53-8877-a3d5-3098fdbb8f5b" />
+              <attribute id="Version64" type="int64" value="36451015926480927" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="ClearMapNoGrid_92613a09-b6f4-20cc-32fa-d2449777b5ea" />
+              <attribute id="MD5" type="LSString" value="37b96058984e75d6245aa0182223c669" />
+              <attribute id="Name" type="LSString" value="Clear Map No Grid Only" />
+              <attribute id="PublishHandle" type="uint64" value="4307311" />
+              <attribute id="UUID" type="guid" value="92613a09-b6f4-20cc-32fa-d2449777b5ea" />
+              <attribute id="Version64" type="int64" value="36310284880576514" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BetterTargetInfo_1186f940-7338-fe24-6649-aff698541b7f" />
+              <attribute id="MD5" type="LSString" value="f669b88ba9dd4c6819a9daaaf0d51951" />
+              <attribute id="Name" type="LSString" value="Better Target Info" />
+              <attribute id="PublishHandle" type="uint64" value="4142479" />
+              <attribute id="UUID" type="guid" value="1186f940-7338-fe24-6649-aff698541b7f" />
+              <attribute id="Version64" type="int64" value="36310289175543812" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BetterContainers_cb42bc3a-f1d2-7d9d-16a2-2800154f099a" />
+              <attribute id="MD5" type="LSString" value="26a2c151a3190f7a24bf0f61e642b7ee" />
+              <attribute id="Name" type="LSString" value="Better Containers" />
+              <attribute id="PublishHandle" type="uint64" value="4190260" />
+              <attribute id="UUID" type="guid" value="cb42bc3a-f1d2-7d9d-16a2-2800154f099a" />
+              <attribute id="Version64" type="int64" value="37013978764804099" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BetterContextMenu_f9dd909a-3607-f8e1-da13-b795884f68b5" />
+              <attribute id="MD5" type="LSString" value="62ddd93778119a58a0b464f111398fe6" />
+              <attribute id="Name" type="LSString" value="Better Context Menu" />
+              <attribute id="PublishHandle" type="uint64" value="4202580" />
+              <attribute id="UUID" type="guid" value="f9dd909a-3607-f8e1-da13-b795884f68b5" />
+              <attribute id="Version64" type="int64" value="36451015926480942" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BetterTopbar_d9582df8-6eef-a756-117f-965e22007ff6" />
+              <attribute id="MD5" type="LSString" value="ac44d2546f52d076af88c32360534a84" />
+              <attribute id="Name" type="LSString" value="Better Topbar" />
+              <attribute id="PublishHandle" type="uint64" value="4208836" />
+              <attribute id="UUID" type="guid" value="d9582df8-6eef-a756-117f-965e22007ff6" />
+              <attribute id="Version64" type="int64" value="36310291323027461" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="DynamicSidebar_1e649013-e371-953e-3839-07f02fe1cffa" />
+              <attribute id="MD5" type="LSString" value="fb5d56687e27cc1fc3327777c41de3c4" />
+              <attribute id="Name" type="LSString" value="Dynamic Sidebar" />
+              <attribute id="PublishHandle" type="uint64" value="4199791" />
+              <attribute id="UUID" type="guid" value="1e649013-e371-953e-3839-07f02fe1cffa" />
+              <attribute id="Version64" type="int64" value="36451028811382823" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="AdvancedCharacterSheet_78f36b61-5c72-0eb4-0b7b-45f0adfd5999" />
+              <attribute id="MD5" type="LSString" value="d29cb68ad06163332a59aa1dbb7c247e" />
+              <attribute id="Name" type="LSString" value="AdvancedCharacterSheet" />
+              <attribute id="PublishHandle" type="uint64" value="4331793" />
+              <attribute id="UUID" type="guid" value="78f36b61-5c72-0eb4-0b7b-45f0adfd5999" />
+              <attribute id="Version64" type="int64" value="108227130692730937" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="BetterTooltipsHeavy_4bf2fe07-c5b6-bdf9-fd1c-dff83851dcc8" />
+              <attribute id="MD5" type="LSString" value="9b6ba9a992c68a2c1f63339a551e2bf3" />
+              <attribute id="Name" type="LSString" value="Better Tooltips for Heavy Weapons RAW" />
+              <attribute id="PublishHandle" type="uint64" value="5278602" />
+              <attribute id="UUID" type="guid" value="4bf2fe07-c5b6-bdf9-fd1c-dff83851dcc8" />
+              <attribute id="Version64" type="int64" value="36451011631513602" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="EnhancedWorldTooltips_b8efd00b-375b-5f97-e28f-c33d3ef7311a" />
+              <attribute id="MD5" type="LSString" value="026e679e244c384962f2cb822b89494e" />
+              <attribute id="Name" type="LSString" value="EnhancedWorldTooltips" />
+              <attribute id="PublishHandle" type="uint64" value="4913530" />
+              <attribute id="UUID" type="guid" value="b8efd00b-375b-5f97-e28f-c33d3ef7311a" />
+              <attribute id="Version64" type="int64" value="108367866033602560" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="DamagePreview_0e6b886d-c51f-75fb-f9bd-cf9c0c363c5b" />
+              <attribute id="MD5" type="LSString" value="37b96058984e75d6245aa0182223c669" />
+              <attribute id="Name" type="LSString" value="Damage Preview" />
+              <attribute id="PublishHandle" type="uint64" value="4199596" />
+              <attribute id="UUID" type="guid" value="0e6b886d-c51f-75fb-f9bd-cf9c0c363c5b" />
+              <attribute id="Version64" type="int64" value="36028814198833154" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="DisplayStatusImmunities" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="显示状态免疫" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="b129fbc3-cd0c-4640-a49b-09b85b4403b3" />
+              <attribute id="Version64" type="int64" value="36310271995674624" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="NormalHalfIllithid_c6d0164d-6ae7-ff37-492c-26b0482b2475" />
+              <attribute id="MD5" type="LSString" value="92ae5c2df98777c464300fb9c7a5e6d2" />
+              <attribute id="Name" type="LSString" value="Normal Half Illithid" />
+              <attribute id="PublishHandle" type="uint64" value="4322677" />
+              <attribute id="UUID" type="guid" value="c6d0164d-6ae7-ff37-492c-26b0482b2475" />
+              <attribute id="Version64" type="int64" value="36028797018963971" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="WrinkleMapeSmoothn" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="WrinkleMapeSmoothn" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="e8c6faa2-6f45-42f6-9529-4188dcd70f14" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Aloija_New_Heads" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Faces of Faerûn" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="8c611d4b-75d9-40eb-ad61-15f898396e12" />
+              <attribute id="Version64" type="int64" value="36591746972385280" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="vemperens_heads" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Vemperen's Other Heads" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="ef0fb0e3-a4e1-4672-84b3-bc63260e12af" />
+              <attribute id="Version64" type="int64" value="36028797018963971" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Hiji_Heads" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Ellian's Heads" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="dee6dde4-f9f5-456b-b7e3-5ac2eb87f87d" />
+              <attribute id="Version64" type="int64" value="36029297386049870" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="DFHairPack" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Tav's Hair Salon - Tav's Hairpack" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="da0b99ca-4406-49c1-bef9-3a08621280a2" />
+              <attribute id="Version64" type="int64" value="37295449446547457" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="HSoF" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Hairstyles of Faerun" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="e8766cb7-3791-4fd9-ba47-1ff7880082d8" />
+              <attribute id="Version64" type="int64" value="36028807756382208" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Silver_HairPack" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Silver's Hair Pack" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="1fd44eaf-a4d2-4de4-9560-51a0c8a63987" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="ASTRLhaircolors" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="ASTRL Hair Color Supplement" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="525600ac-ca07-4745-a5bc-0a620975e2f3" />
+              <attribute id="Version64" type="int64" value="108086391056891904" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="P4_Eye_Colours" />
+              <attribute id="MD5" type="LSString" value="92ae5c2df98777c464300fb9c7a5e6d2" />
+              <attribute id="Name" type="LSString" value="P4_Eye_Colours" />
+              <attribute id="PublishHandle" type="uint64" value="4108209" />
+              <attribute id="UUID" type="guid" value="4d200a02-3fb7-48b8-bff3-bf7bb9df00c2" />
+              <attribute id="Version64" type="int64" value="36028799166447616" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="HomeBrew - Comprehensive Reworks" />
+              <attribute id="MD5" type="LSString" value="37b96058984e75d6245aa0182223c669" />
+              <attribute id="Name" type="LSString" value="HomeBrew - Comprehensive Reworks" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="486d1526-3505-4b09-9790-0f6a60f5ac0f" />
+              <attribute id="Version64" type="int64" value="324681387783225344" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="HomeBrewComprehensiveReworksCHSYYM" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="HomeBrewComprehensiveReworksCHS-pir" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="ceffe312-1ab7-4874-80d5-2c23232a9161" />
+              <attribute id="Version64" type="int64" value="324681385635741696" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="xFED_AIO_af330e86-7335-b20c-ce70-6df8539d4597" />
+              <attribute id="MD5" type="LSString" value="e2a6cd70d4bad8b3a459bd5024ac66c4" />
+              <attribute id="Name" type="LSString" value="Fade's Equipment Distribution AIO" />
+              <attribute id="PublishHandle" type="uint64" value="4918115" />
+              <attribute id="UUID" type="guid" value="af330e86-7335-b20c-ce70-6df8539d4597" />
+              <attribute id="Version64" type="int64" value="36028797018963992" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="GraphicFades Items Patch for Home Brew (All in One Edition)" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="HomeBrew - GraphicFade's Items Patch (All in One Edition)" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="18e49fd9-725f-4d4b-ae0e-83af8ce8c381" />
+              <attribute id="Version64" type="int64" value="37154696925806594" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="HomeBrew_GraphicFade_Patch_CHS" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="HomeBrew - GraphicFade's Items Patch CHS" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="b4c8e120-9a3f-4d72-8f11-16301c0de888" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="HomeBrew - Comprehensive Reworks (Addon - Fades Randomized Loot)" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="HomeBrew - Comprehensive Reworks (Addon - Fades Randomized Loot)" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="74a00bb6-b29e-497d-8410-2307ceb876fe" />
+              <attribute id="Version64" type="int64" value="0" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="HomeBrew_EnemyRandomDrops" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="HomeBrew Enemy Random Drops" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="f9d2a718-3c6b-4e05-b841-9052d0010001" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Extra_encounters_plus_6324f71c-80f2-6c13-b2e8-1c3441fa6072" />
+              <attribute id="MD5" type="LSString" value="a3c3afd0789d9483a2e6877c26f3702a" />
+              <attribute id="Name" type="LSString" value="Extra encounters and Minibosses" />
+              <attribute id="PublishHandle" type="uint64" value="4484016" />
+              <attribute id="UUID" type="guid" value="6324f71c-80f2-6c13-b2e8-1c3441fa6072" />
+              <attribute id="Version64" type="int64" value="72057594037927998" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="ExtraencountersandMinibosses-chs_5e215b73-7940-40a4-bd91-3e7918379597" />
+              <attribute id="MD5" type="LSString" value="067c17f448308ead21abc597a32e604d" />
+              <attribute id="Name" type="LSString" value="ExtraencountersandMinibosses-chs" />
+              <attribute id="PublishHandle" type="uint64" value="4596631" />
+              <attribute id="UUID" type="guid" value="5e215b73-7940-40a4-bd91-3e7918379597" />
+              <attribute id="Version64" type="int64" value="36028797018963971" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="D20Initiative_1504a1b3-0934-8264-9e12-ed0f4ceecdde" />
+              <attribute id="MD5" type="LSString" value="e23a5012ef2e738c5337ed6e39bf6943" />
+              <attribute id="Name" type="LSString" value="D20Initiative" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="1504a1b3-0934-8264-9e12-ed0f4ceecdde" />
+              <attribute id="Version64" type="int64" value="36028797018963970" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="ParryingWeaponsHomeBrew" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="ParryingWeaponsHomeBrew" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="a451d55c-5684-447d-8c36-26243724a4ba" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="TitansGrip" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="TitansGrip" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="13baaf63-8735-4ad7-8bba-a9ac13fec7fa" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Carry Weight Increased 9000" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Carry Weight Increased 9000" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="92af0ebd-a04c-4e9c-8306-b947aac4c127" />
+              <attribute id="Version64" type="int64" value="1" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="ProgressionPreview" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="ProgressionPreview" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="26e7658b-ae40-46f2-b032-405e2fb09719" />
+              <attribute id="Version64" type="int64" value="36028797018963968" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="SubclassCompatibilityFramework" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="CompatibilityFramework" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="67fbbd53-7c7d-4cfa-9409-6d737b4d92a9" />
+              <attribute id="Version64" type="int64" value="73042756456415234" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="Choose Your Starting Gear" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="Choose Your Starting Gear" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="805ec0c4-7e1f-4cf6-8e84-c991fb66fe93" />
+              <attribute id="Version64" type="int64" value="108086391056891904" />
+            </node>
+          </children>
+        </node>
+      </children>
+    </node>
+  </region>
+</save>

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<contentList>
+  <content contentuid="h11a10001g3c6bg4e05gb841g9052d0010001" version="1">微光融合水晶（精良）</content>
+  <content contentuid="h11a10001g3c6bg4e05gb841g9052d0010002" version="1">蕴含精良魔力的通用融合水晶。可代替绿色装备放入【装备融合匣】进行三合一融合升阶，或放入【装备强化匣】用于强化绿色装备。</content>
+  <content contentuid="h11a10002g3c6bg4e05gb841g9052d0010001" version="1">星辉融合水晶（稀有）</content>
+  <content contentuid="h11a10002g3c6bg4e05gb841g9052d0010002" version="1">蕴含稀有魔力的通用融合水晶。可代替蓝色装备放入【装备融合匣】进行三合一融合升阶，或放入【装备强化匣】用于强化绿/蓝色装备。</content>
+  <content contentuid="h11a10003g3c6bg4e05gb841g9052d0010001" version="1">秘法融合水晶（珍奇）</content>
+  <content contentuid="h11a10003g3c6bg4e05gb841g9052d0010002" version="1">蕴含珍奇魔力的通用融合水晶。可代替紫色装备放入【装备融合匣】进行三合一融合升阶，或放入【装备强化匣】用于强化绿/蓝/紫色装备。</content>
+  <content contentuid="h11a10004g3c6bg4e05gb841g9052d0010001" version="1">神铸融合水晶（传奇）</content>
+  <content contentuid="h11a10004g3c6bg4e05gb841g9052d0010002" version="1">蕴含传奇神力的通用融合水晶。可代替橙色装备放入【装备融合匣】重铸随机橙装，或放入【装备强化匣】用于强化任意品质装备。</content>
+  <content contentuid="h11b20001g3c6bg4e05gb841g9052d0010001" version="1">【装备融合匣】</content>
+  <content contentuid="h11b20001g3c6bg4e05gb841g9052d0010002" version="1">将任意 3 件不要的魔法装备或融合水晶（可混搭）拖入此匣，会自动消耗 3 个材料融合生成 1 件随机装备：3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙（混搭按品质加权）。剧情任务物品与消耗品自动保护，多余水晶自动保留。</content>
+  <content contentuid="h11b20002g3c6bg4e05gb841g9052d0010001" version="1">【装备强化匣】</content>
+  <content contentuid="h11b20002g3c6bg4e05gb841g9052d0010002" version="1">将 1 件想强化的装备与同品质(或更高)的融合水晶/废装备拖入此匣，可永久强化至 +1 / +2 / +3（分别消耗 2 / 3 / 4 个材料，多余水晶自动保留）。强化完成后主装备自动退回主角背包。建议把融合水晶存在此匣内，拖入主装备即可一键强化！</content>
+  <content contentuid="h11c30001g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +1】</content>
+  <content contentuid="h11c30001g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣淬炼：此武器获得 +1 攻击掷骰与伤害加值。</content>
+  <content contentuid="h11c30002g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +2】</content>
+  <content contentuid="h11c30002g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣深度淬炼：此武器获得 +2 攻击掷骰与伤害加值，攻击额外附加 1d4 力场伤害。</content>
+  <content contentuid="h11c30003g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +3】</content>
+  <content contentuid="h11c30003g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣神铸淬炼：此武器获得 +3 攻击掷骰与伤害加值，攻击额外附加 1d6 力场伤害，装备时重击所需骰值 -1。</content>
+  <content contentuid="h11c30011g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +1】</content>
+  <content contentuid="h11c30011g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣淬炼：装备时额外获得 +1 护甲等级 (AC)。</content>
+  <content contentuid="h11c30012g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +2】</content>
+  <content contentuid="h11c30012g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣深度淬炼：装备时额外获得 +2 护甲等级 (AC)。</content>
+  <content contentuid="h11c30013g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +3】</content>
+  <content contentuid="h11c30013g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣神铸淬炼：装备时额外获得 +3 护甲等级 (AC) 与 +1 全豁免检定。</content>
+  <content contentuid="h11c30021g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +1】</content>
+  <content contentuid="h11c30021g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣淬炼：装备时额外获得 +1 全豁免检定与 +1 法术豁免 DC。</content>
+  <content contentuid="h11c30022g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +2】</content>
+  <content contentuid="h11c30022g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣深度淬炼：装备时额外获得 +2 全豁免检定与 +2 法术豁免 DC。</content>
+  <content contentuid="h11c30023g3c6bg4e05gb841g9052d0010001" version="1">【锻造强化 +3】</content>
+  <content contentuid="h11c30023g3c6bg4e05gb841g9052d0010002" version="1">经融合强化匣神铸淬炼：装备时额外获得 +3 全豁免检定与 +3 法术豁免 DC。</content>
+  <content contentuid="h11c30099g3c6bg4e05gb841g9052d0010001" version="1">锻造强化共鸣</content>
+  <content contentuid="h11c30099g3c6bg4e05gb841g9052d0010002" version="1">来自已装备强化防具、饰品与神铸武器的永久强化属性加成。</content>
+</contentList>

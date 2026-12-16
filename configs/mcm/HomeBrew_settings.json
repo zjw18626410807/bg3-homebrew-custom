@@ -1,0 +1,110 @@
+{
+    "home": {
+        "difficulty_preset": {
+            "hb_difficulty_preset": "Hard"
+        },
+        "hb_mcm_internal_state": {
+            "hb_mcm_campaign_active": true
+        }
+    },
+    "npc_hit_points": {
+        "npc_hp_dangerous_encounters": {
+            "hb_hp_mode_dangerous": "Formidable"
+        },
+        "npc_hp_fatal_encounters": {
+            "hb_hp_mode_fatal": "Formidable"
+        },
+        "npc_hp_normal_encounters": {
+            "hb_hp_mode_normal": "Formidable"
+        }
+    },
+    "npc_resources": {
+        "npc_resources_dangerous_encounters": {
+            "hb_res_dangerous_actions": 0,
+            "hb_res_dangerous_bonusactions": 0,
+            "hb_res_dangerous_reactions": 0
+        },
+        "npc_resources_fatal_encounters": {
+            "hb_res_fatal_actions": 0,
+            "hb_res_fatal_bonusactions": 0,
+            "hb_res_fatal_reactions": 0
+        },
+        "npc_resources_normal_encounters": {
+            "hb_res_normal_actions": 0,
+            "hb_res_normal_bonusactions": 0,
+            "hb_res_normal_reactions": 0
+        }
+    },
+    "npc_stats": {
+        "npc_rolls_dangerous_encounters": {
+            "hb_stats_dangerous_AC": 0,
+            "hb_stats_dangerous_Attack": 0,
+            "hb_stats_dangerous_Damage": 0,
+            "hb_stats_dangerous_DamageResistance": 0,
+            "hb_stats_dangerous_SaveDC": 0,
+            "hb_stats_dangerous_Saves": 0,
+            "hb_stats_prof_dangerous_AC": false,
+            "hb_stats_prof_dangerous_Attack": false,
+            "hb_stats_prof_dangerous_Damage": false,
+            "hb_stats_prof_dangerous_DamageResistance": false,
+            "hb_stats_prof_dangerous_SaveDC": false,
+            "hb_stats_prof_dangerous_Saves": false
+        },
+        "npc_rolls_fatal_encounters": {
+            "hb_stats_fatal_AC": 0,
+            "hb_stats_fatal_Attack": 0,
+            "hb_stats_fatal_Damage": 0,
+            "hb_stats_fatal_DamageResistance": 0,
+            "hb_stats_fatal_SaveDC": 0,
+            "hb_stats_fatal_Saves": 0,
+            "hb_stats_prof_fatal_AC": false,
+            "hb_stats_prof_fatal_Attack": false,
+            "hb_stats_prof_fatal_Damage": false,
+            "hb_stats_prof_fatal_DamageResistance": false,
+            "hb_stats_prof_fatal_SaveDC": false,
+            "hb_stats_prof_fatal_Saves": false
+        },
+        "npc_rolls_normal_encounters": {
+            "hb_stats_AC": 0,
+            "hb_stats_Attack": 0,
+            "hb_stats_Damage": 0,
+            "hb_stats_DamageResistance": 0,
+            "hb_stats_SaveDC": 0,
+            "hb_stats_Saves": 0,
+            "hb_stats_prof_AC": false,
+            "hb_stats_prof_Attack": false,
+            "hb_stats_prof_Damage": false,
+            "hb_stats_prof_DamageResistance": false,
+            "hb_stats_prof_SaveDC": false,
+            "hb_stats_prof_Saves": false
+        }
+    },
+    "player_hit_points": {
+        "player_hit_points_settings": {
+            "hb_player_hp_mode": "Normal"
+        }
+    },
+    "player_resources": {
+        "player_resources_settings": {
+            "hb_player_res_actions": 0,
+            "hb_player_res_bonusactions": 0,
+            "hb_player_res_reactions": 0
+        }
+    },
+    "player_stats": {
+        "player_stats_settings": {
+            "hb_player_stats_AC": 0,
+            "hb_player_stats_Attack": 0,
+            "hb_player_stats_Damage": 0,
+            "hb_player_stats_DamageResistance": 0,
+            "hb_player_stats_SaveDC": 0,
+            "hb_player_stats_Saves": 0,
+            "hb_player_stats_prof_AC": false,
+            "hb_player_stats_prof_Attack": false,
+            "hb_player_stats_prof_Damage": false,
+            "hb_player_stats_prof_DamageResistance": false,
+            "hb_player_stats_prof_SaveDC": false,
+            "hb_player_stats_prof_Saves": false
+        }
+    }
+}

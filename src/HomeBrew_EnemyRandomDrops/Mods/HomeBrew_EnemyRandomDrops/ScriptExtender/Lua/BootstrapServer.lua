@@ -1,0 +1,765 @@
+local MOD_UUID = "f9d2a718-3c6b-4e05-b841-9052d0010001"
+local LootPools = Ext.Require("LootPools.lua")
+
+Ext.Vars.RegisterModVariable(MOD_UUID, "DroppedStats", {
+    Server = true,
+    Client = false,
+    SyncToClient = false,
+    Persistent = true,
+    WriteableOnServer = true
+})
+
+local TIER_ORDER = { "Uncommon", "Rare", "Epic", "Legendary" }
+local TIER_RANK = { Uncommon = 1, Rare = 2, Epic = 3, VeryRare = 3, Legendary = 4 }
+local TIER_CN = { Uncommon = "精良(绿)", Rare = "稀有(蓝)", Epic = "珍奇(紫)", Legendary = "传奇(橙)" }
+
+local CRYSTAL_TEMPLATES = {
+    Uncommon  = "11a10001-3c6b-4e05-b841-9052d0010001",
+    Rare      = "11a10002-3c6b-4e05-b841-9052d0010002",
+    Epic      = "11a10003-3c6b-4e05-b841-9052d0010003",
+    Legendary = "11a10004-3c6b-4e05-b841-9052d0010004",
+}
+local CRYSTAL_RANK_BY_TPL = {
+    ["11a10001-3c6b-4e05-b841-9052d0010001"] = 1,
+    ["11a10002-3c6b-4e05-b841-9052d0010002"] = 2,
+    ["11a10003-3c6b-4e05-b841-9052d0010003"] = 3,
+    ["11a10004-3c6b-4e05-b841-9052d0010004"] = 4,
+}
+local CRYSTAL_RANK_BY_STAT = {
+    HB_CRYSTAL_UNCOMMON  = 1,
+    HB_CRYSTAL_RARE      = 2,
+    HB_CRYSTAL_EPIC      = 3,
+    HB_CRYSTAL_LEGENDARY = 4,
+}
+
+local FUSION_BOX_TPL  = "11b20001-3c6b-4e05-b841-9052d0010001"
+local UPGRADE_BOX_TPL = "11b20002-3c6b-4e05-b841-9052d0010002"
+
+local UPGRADE_COSTS = { [0] = 2, [1] = 3, [2] = 4 }
+
+local EQUIP_SLOTS = {
+    "Breast", "Helmet", "Cloak", "Gloves", "Boots", "Amulet", "Ring", "Ring2",
+    "Melee Main Weapon", "Melee Offhand Weapon", "Ranged Main Weapon", "Ranged Offhand Weapon"
+}
+local ARMOR_SLOTS = {
+    Breast = true,
+    ["Melee Offhand Weapon"] = true,
+}
+local ACC_SLOTS = {
+    Helmet = true, Cloak = true, Gloves = true, Boots = true, Amulet = true, Ring = true,
+}
+
+local pendingFusion = {}
+local pendingUpgrade = {}
+local firstGearByBox = {}
+local busyContainers = {}
+
+-- =========================================================
+-- Helpers
+-- =========================================================
+local function CleanGuid(s)
+    if type(s) ~= "string" then return "" end
+    local g = s:match("([0-9a-fA-F]%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x)$")
+    return g and g:lower() or s:lower()
+end
+
+local function GetItemTemplateGuid(itemGuid)
+    local ok, tpl = pcall(Osi.GetTemplate, itemGuid)
+    if ok and tpl then
+        return CleanGuid(tpl)
+    end
+    local e = Ext.Entity.Get(itemGuid)
+    if e and e.ServerItem and e.ServerItem.Template and e.ServerItem.Template.Id then
+        return CleanGuid(e.ServerItem.Template.Id)
+    end
+    return ""
+end
+
+local function GetItemStatsId(itemGuid)
+    local ok, sid = pcall(Osi.GetStatString, itemGuid)
+    if ok and type(sid) == "string" and sid ~= "" then
+        return sid
+    end
+    local e = Ext.Entity.Get(itemGuid)
+    if e and e.Data and e.Data.StatsId and e.Data.StatsId ~= "" then
+        return e.Data.StatsId
+    end
+    return nil
+end
+
+local function GetStackAmountSafe(itemGuid)
+    local ok, amt = pcall(Osi.GetStackAmount, itemGuid)
+    if ok and type(amt) == "number" and amt >= 1 then
+        return amt
+    end
+    return 1
+end
+
+local function GetItemGearInfo(itemGuid)
+    local tpl = GetItemTemplateGuid(itemGuid)
+    if tpl == FUSION_BOX_TPL or tpl == UPGRADE_BOX_TPL then
+        return { kind = "box", tpl = tpl }
+    end
+
+    local cRank = CRYSTAL_RANK_BY_TPL[tpl]
+    local sid = GetItemStatsId(itemGuid)
+    if not cRank and sid then
+        cRank = CRYSTAL_RANK_BY_STAT[sid]
+    end
+    if cRank then
+        return {
+            kind = "crystal",
+            rank = cRank,
+            amount = GetStackAmountSafe(itemGuid),
+            guid = itemGuid,
+            tpl = tpl,
+        }
+    end
+
+    if not sid then return { kind = "other" } end
+    local okS, stat = pcall(Ext.Stats.Get, sid)
+    if not okS or not stat then return { kind = "other" } end
+
+    local stype = stat.Type
+    local category = nil
+    if stype == "Weapon" then
+        category = "WPN"
+    elseif stype == "Armor" then
+        local slot = stat.Slot
+        if ARMOR_SLOTS[slot] then
+            category = "ARM"
+        elseif ACC_SLOTS[slot] then
+            category = "ACC"
+        end
+    end
+
+    if not category then
+        return { kind = "other" }
+    end
+
+    local rank = TIER_RANK[stat.Rarity] or 0
+    local isStory = false
+    local okSt, st = pcall(Osi.IsStoryItem, itemGuid)
+    if okSt and st == 1 then isStory = true end
+
+    return {
+        kind = "gear",
+        category = category,
+        rank = rank,
+        rarity = stat.Rarity or "Common",
+        statId = sid,
+        isStory = isStory,
+        guid = itemGuid,
+        tpl = tpl,
+    }
+end
+
+local function GetUpgradeLevel(itemGuid)
+    for lvl = 3, 1, -1 do
+        for _, cat in ipairs({ "WPN", "ARM", "ACC" }) do
+            local ok, has = pcall(Osi.HasActiveStatus, itemGuid, "HB_UPG_" .. cat .. "_" .. lvl)
+            if ok and has == 1 then
+                return lvl, cat
+            end
+        end
+    end
+    return 0, nil
+end
+
+local function GetContainerItems(containerGuid)
+    local items = {}
+    local e = Ext.Entity.Get(containerGuid)
+    if not e or not e.InventoryOwner or not e.InventoryOwner.Inventories then
+        return items
+    end
+    for _, inv in pairs(e.InventoryOwner.Inventories) do
+        if inv and inv.InventoryContainer and inv.InventoryContainer.Items then
+            for _, itemObj in pairs(inv.InventoryContainer.Items) do
+                local itemEnt = itemObj and itemObj.Item
+                if itemEnt and itemEnt.Uuid and itemEnt.Uuid.EntityUuid then
+                    items[#items + 1] = itemEnt.Uuid.EntityUuid
+                end
+            end
+        end
+    end
+    return items
+end
+
+local function ConsumeUnits(plan)
+    for _, entry in ipairs(plan) do
+        if entry.kind == "gear" then
+            pcall(Osi.RequestDelete, entry.guid)
+        elseif entry.kind == "crystal" then
+            local cur = GetStackAmountSafe(entry.guid)
+            local remain = cur - entry.take
+            if remain <= 0 then
+                pcall(Osi.RequestDelete, entry.guid)
+            else
+                pcall(Osi.SetStackAmount, entry.guid, remain)
+            end
+        end
+    end
+end
+
+-- =========================================================
+-- Dropped Pool (Prefers unseen, resets tier when exhausted -> duplicates allowed!)
+-- =========================================================
+local function GetDroppedTable()
+    local vars = Ext.Vars.GetModVariables(MOD_UUID)
+    if not vars then return {} end
+    if not vars.DroppedStats then vars.DroppedStats = {} end
+    return vars.DroppedStats
+end
+
+local function SaveDroppedTable(tbl)
+    local vars = Ext.Vars.GetModVariables(MOD_UUID)
+    if vars then vars.DroppedStats = tbl end
+end
+
+local function PickGearFromTier(tier, dropped)
+    local pool = LootPools[tier]
+    if not pool or #pool == 0 then return nil, nil end
+
+    local function collect(ignoreDropped)
+        local list = {}
+        for i = 1, #pool do
+            local sid = pool[i]
+            if ignoreDropped or not dropped[sid] then
+                local okS, stat = pcall(Ext.Stats.Get, sid)
+                if okS and stat and stat.RootTemplate and stat.RootTemplate ~= "" then
+                    list[#list + 1] = { sid = sid, tpl = stat.RootTemplate }
+                end
+            end
+        end
+        return list
+    end
+
+    local candidates = collect(false)
+    if #candidates == 0 then
+        -- Tier exhausted: clear this tier's history so duplicates can cycle infinitely!
+        for i = 1, #pool do
+            dropped[pool[i]] = nil
+        end
+        candidates = collect(true)
+    end
+
+    if #candidates == 0 then return nil, nil end
+    local chosen = candidates[Ext.Math.Random(1, #candidates)]
+    dropped[chosen.sid] = true
+    return chosen.sid, chosen.tpl
+end
+
+-- =========================================================
+-- Enemy Drops (Gear + Independent Crystal Drop, same 50%/10%/1% rate)
+-- =========================================================
+local function ClassifyRegionName(region)
+    if type(region) ~= "string" or region == "" then return nil end
+    local r = region:upper()
+    if r:find("^BGO_") or r:find("^CTY_") or r:find("^WYR_") or r:find("^END_") then
+        return 3
+    elseif r:find("^SCL_") or r:find("^MOO_") or r:find("^SHA_") or r:find("^COL_") or r:find("^INT_") then
+        return 2
+    elseif r:find("^WLD_") or r:find("^CRE_") or r:find("^TUT_") or r:find("^HAG_") or r:find("^GOB_") or r:find("^PLA_") or r:find("^UND_") then
+        return 1
+    end
+    return nil
+end
+
+local function GetActByRegion(character)
+    local ok1, reg1 = pcall(Osi.GetRegion, character)
+    local act = ok1 and ClassifyRegionName(reg1) or nil
+    if act then return act end
+    local okH, host = pcall(Osi.GetHostCharacter)
+    if okH and host and host ~= "" then
+        local ok2, reg2 = pcall(Osi.GetRegion, host)
+        act = ok2 and ClassifyRegionName(reg2) or nil
+        if act then return act end
+    end
+    return 1
+end
+
+local function GetEnemyRank(character)
+    local okF, isFatal = pcall(Osi.HasPassive, character, "Fatal_Encounter")
+    if okF and isFatal == 1 then return "boss" end
+    local okD, isDang = pcall(Osi.HasPassive, character, "Dangerous_Encounter")
+    if okD and isDang == 1 then return "elite" end
+    return "normal"
+end
+
+local function PickTierByActAndRank(act, rank, enemyLevel)
+    local r = Ext.Math.Random(1, 100)
+    if act == 1 then
+        if rank == "boss" then
+            return (r <= 70) and "Rare" or "Epic"
+        elseif rank == "elite" or (enemyLevel and enemyLevel >= 6) then
+            if r <= 30 then return "Uncommon"
+            elseif r <= 92 then return "Rare"
+            else return "Epic" end
+        else
+            return (r <= 75) and "Uncommon" or "Rare"
+        end
+    elseif act == 2 then
+        if rank == "boss" then
+            if r <= 20 then return "Rare"
+            elseif r <= 85 then return "Epic"
+            else return "Legendary" end
+        elseif rank == "elite" then
+            if r <= 65 then return "Rare"
+            elseif r <= 97 then return "Epic"
+            else return "Legendary" end
+        else
+            if r <= 35 then return "Uncommon"
+            elseif r <= 92 then return "Rare"
+            else return "Epic" end
+        end
+    else
+        if rank == "boss" then
+            return (r <= 45) and "Epic" or "Legendary"
+        elseif rank == "elite" then
+            if r <= 15 then return "Rare"
+            elseif r <= 75 then return "Epic"
+            else return "Legendary" end
+        else
+            if r <= 45 then return "Rare"
+            elseif r <= 92 then return "Epic"
+            else return "Legendary" end
+        end
+    end
+end
+
+local function RollDropCount()
+    -- 1% -> 3, 10% -> 2, 50% -> 1, 39% -> 0
+    local r = Ext.Math.Random(1, 100)
+    if r <= 1 then return 3
+    elseif r <= 11 then return 2
+    elseif r <= 61 then return 1
+    else return 0 end
+end
+
+local function ShouldDropLoot(character)
+    if not character or character == "" then return false end
+    if Osi.IsCharacter(character) ~= 1 then return false end
+    if Osi.IsPlayer(character) == 1 then return false end
+    if Osi.IsPartyMember(character, 1) == 1 then return false end
+    if Osi.IsSummon(character) == 1 then return false end
+    local host = Osi.GetHostCharacter()
+    if host and Osi.IsEnemy(character, host) ~= 1 then return false end
+    return true
+end
+
+Ext.Osiris.RegisterListener("Died", 1, "after", function(character)
+    pcall(function()
+        if not ShouldDropLoot(character) then return end
+
+        local act = GetActByRegion(character)
+        local rank = GetEnemyRank(character)
+        local enemyLevel = Osi.GetLevel(character) or 1
+
+        -- 1) Equipment drop roll
+        local gearCount = RollDropCount()
+        if gearCount > 0 then
+            local dropped = GetDroppedTable()
+            local changed = false
+            for _ = 1, gearCount do
+                local tier = PickTierByActAndRank(act, rank, enemyLevel)
+                local sid, tpl = PickGearFromTier(tier, dropped)
+                if sid and tpl then
+                    changed = true
+                    Osi.TemplateAddTo(tpl, character, 1, 0)
+                end
+            end
+            if changed then SaveDroppedTable(dropped) end
+        end
+
+        -- 2) Independent Fusion Crystal drop roll (same 50% / 10% / 1% drop rate)
+        local cryCount = RollDropCount()
+        if cryCount > 0 then
+            for _ = 1, cryCount do
+                local tier = PickTierByActAndRank(act, rank, enemyLevel)
+                local ctpl = CRYSTAL_TEMPLATES[tier]
+                if ctpl then
+                    Osi.TemplateAddTo(ctpl, character, 1, 0)
+                end
+            end
+        end
+    end)
+end)
+
+-- =========================================================
+-- Equipped Gear Bonus Sync (Armor AC, Accessory Save/DC, Weapon+3 Crit)
+-- =========================================================
+local function ClearStatusSeries(charGuid, prefix, maxN)
+    for i = 1, maxN do
+        local sid = prefix .. i
+        local ok, has = pcall(Osi.HasActiveStatus, charGuid, sid)
+        if ok and has == 1 then
+            pcall(Osi.RemoveStatus, charGuid, sid)
+        end
+    end
+end
+
+local function SyncCharacterForgeBonuses(charGuid)
+    if not charGuid or charGuid == "" then return end
+    local okP, isParty = pcall(Osi.IsPartyMember, charGuid, 1)
+    if not okP or isParty ~= 1 then return end
+
+    local ac, save, dc, crit = 0, 0, 0, 0
+    local seenItems = {}
+
+    for _, slot in ipairs(EQUIP_SLOTS) do
+        local okE, item = pcall(Osi.GetEquippedItem, charGuid, slot)
+        if okE and item and item ~= "" and not seenItems[item] then
+            seenItems[item] = true
+            local lvl, cat = GetUpgradeLevel(item)
+            if lvl > 0 then
+                if cat == "ARM" then
+                    ac = ac + lvl
+                    if lvl >= 3 then save = save + 1 end
+                elseif cat == "ACC" then
+                    save = save + lvl
+                    dc = dc + lvl
+                elseif cat == "WPN" then
+                    if lvl >= 3 then crit = crit + 1 end
+                end
+            end
+        end
+    end
+
+    ac   = math.min(12, ac)
+    save = math.min(20, save)
+    dc   = math.min(20, dc)
+    crit = math.min(2, crit)
+
+    if ac > 0 then
+        pcall(Osi.ApplyStatus, charGuid, "HB_CHAR_AC_" .. ac, -1.0, 1)
+    else
+        ClearStatusSeries(charGuid, "HB_CHAR_AC_", 12)
+    end
+    if save > 0 then
+        pcall(Osi.ApplyStatus, charGuid, "HB_CHAR_SAVE_" .. save, -1.0, 1)
+    else
+        ClearStatusSeries(charGuid, "HB_CHAR_SAVE_", 20)
+    end
+    if dc > 0 then
+        pcall(Osi.ApplyStatus, charGuid, "HB_CHAR_DC_" .. dc, -1.0, 1)
+    else
+        ClearStatusSeries(charGuid, "HB_CHAR_DC_", 20)
+    end
+    if crit > 0 then
+        pcall(Osi.ApplyStatus, charGuid, "HB_CHAR_CRIT_" .. crit, -1.0, 1)
+    else
+        ClearStatusSeries(charGuid, "HB_CHAR_CRIT_", 2)
+    end
+end
+
+local function SyncAllPartyForgeBonuses()
+    local ok, list = pcall(Ext.Entity.GetAllEntitiesWithComponent, "PartyMember")
+    if not ok or not list then return end
+    for _, ent in pairs(list) do
+        if ent and ent.Uuid and ent.Uuid.EntityUuid then
+            SyncCharacterForgeBonuses(ent.Uuid.EntityUuid)
+        end
+    end
+end
+
+Ext.Osiris.RegisterListener("Equipped", 2, "after", function(_, charGuid)
+    pcall(SyncCharacterForgeBonuses, charGuid)
+end)
+
+Ext.Osiris.RegisterListener("Unequipped", 2, "after", function(_, charGuid)
+    pcall(SyncCharacterForgeBonuses, charGuid)
+end)
+
+-- =========================================================
+-- Auto-Grant Fusion & Upgrade Boxes (Once, Never Duplicated)
+-- =========================================================
+local function PartyHasTemplate(tplGuid)
+    local okH, host = pcall(Osi.GetHostCharacter)
+    if okH and host and host ~= "" then
+        local okC, cnt = pcall(Osi.TemplateIsInPartyInventory, tplGuid, host, 0)
+        if okC and cnt and cnt > 0 then return true end
+    end
+    -- Also scan all existing items in world/camp chest matching template
+    local okAll, items = pcall(Ext.Entity.GetAllEntitiesWithComponent, "ServerItem")
+    if okAll and items then
+        for _, ent in pairs(items) do
+            if ent.ServerItem and ent.ServerItem.Template and ent.ServerItem.Template.Id then
+                if CleanGuid(ent.ServerItem.Template.Id) == tplGuid then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
+local function EnsureForgeBoxes()
+    local okH, host = pcall(Osi.GetHostCharacter)
+    if not okH or not host or host == "" then return end
+    if not PartyHasTemplate(FUSION_BOX_TPL) then
+        pcall(Osi.TemplateAddTo, FUSION_BOX_TPL, host, 1, 1)
+        Ext.Utils.Print("[HomeBrewForge] 已发放【装备融合匣】至主角背包")
+    end
+    if not PartyHasTemplate(UPGRADE_BOX_TPL) then
+        pcall(Osi.TemplateAddTo, UPGRADE_BOX_TPL, host, 1, 1)
+        Ext.Utils.Print("[HomeBrewForge] 已发放【装备强化匣】至主角背包")
+    end
+end
+
+-- =========================================================
+-- Fusion Box Logic (3-for-1 Random Upgrade / Reroll)
+-- =========================================================
+local function ProcessFusionBox(boxGuid)
+    if busyContainers[boxGuid] then return end
+    busyContainers[boxGuid] = true
+    local ok, err = pcall(function()
+        local rawItems = GetContainerItems(boxGuid)
+        local gears = {}
+        local crystals = {}
+        local totalUnits = 0
+
+        for _, g in ipairs(rawItems) do
+            local info = GetItemGearInfo(g)
+            if info.kind == "gear" and not info.isStory and info.rank >= 1 then
+                gears[#gears + 1] = info
+                totalUnits = totalUnits + 1
+            elseif info.kind == "crystal" then
+                crystals[#crystals + 1] = info
+                totalUnits = totalUnits + info.amount
+            end
+        end
+
+        if totalUnits < 3 then return end
+
+        -- Consume 3 units: prioritize fodder gears first, then crystals (lowest rank first)
+        table.sort(gears, function(a, b) return a.rank < b.rank end)
+        table.sort(crystals, function(a, b) return a.rank < b.rank end)
+
+        local plan = {}
+        local usedRanks = {}
+        local need = 3
+
+        for _, g in ipairs(gears) do
+            if need <= 0 then break end
+            plan[#plan + 1] = { kind = "gear", guid = g.guid }
+            usedRanks[#usedRanks + 1] = g.rank
+            need = need - 1
+        end
+        for _, c in ipairs(crystals) do
+            if need <= 0 then break end
+            local take = math.min(need, c.amount)
+            plan[#plan + 1] = { kind = "crystal", guid = c.guid, take = take }
+            for _ = 1, take do usedRanks[#usedRanks + 1] = c.rank end
+            need = need - take
+        end
+
+        if #usedRanks < 3 then return end
+
+        -- Formula: 3 Green(3)->Blue(2), 3 Blue(6)->Purple(3), 3 Purple(9)->Legendary(4), 3 Leg(12)->Legendary(4)
+        -- Mixed tiers smoothly step up with probabilistic rounding!
+        local sum = usedRanks[1] + usedRanks[2] + usedRanks[3]
+        local targetFloat = (sum / 3.0) + 1.0
+        local baseRank = math.floor(targetFloat)
+        local frac = targetFloat - baseRank
+        local outRank = baseRank
+        if frac > 0.01 and (Ext.Math.Random(1, 100) <= math.floor(frac * 100 + 0.5)) then
+            outRank = outRank + 1
+        end
+        if outRank < 1 then outRank = 1 end
+        if outRank > 4 then outRank = 4 end
+
+        local outTier = TIER_ORDER[outRank]
+        local dropped = GetDroppedTable()
+        local sid, tpl = PickGearFromTier(outTier, dropped)
+        if not sid or not tpl then return end
+
+        ConsumeUnits(plan)
+        SaveDroppedTable(dropped)
+
+        local host = Osi.GetHostCharacter()
+        if host and host ~= "" then
+            Osi.TemplateAddTo(tpl, host, 1, 1)
+            Ext.Utils.Print(string.format("[装备融合匣] 融合成功！生成 %s 装备：%s", TIER_CN[outTier] or outTier, sid))
+        end
+    end)
+    if not ok then
+        Ext.Utils.PrintWarning("[HomeBrewForge] Fusion error: " .. tostring(err))
+    end
+    Ext.Timer.WaitFor(250, function() busyContainers[boxGuid] = nil end)
+end
+
+-- =========================================================
+-- Upgrade Box Logic (Main Gear + 2/3/4 Fodder or Crystals -> +1/+2/+3)
+-- =========================================================
+local function ProcessUpgradeBox(boxGuid)
+    if busyContainers[boxGuid] then return end
+    busyContainers[boxGuid] = true
+    local ok, err = pcall(function()
+        local rawItems = GetContainerItems(boxGuid)
+        local gears = {}
+        local crystals = {}
+        local firstStillHere = false
+        local firstGuid = firstGearByBox[boxGuid]
+
+        for _, g in ipairs(rawItems) do
+            local info = GetItemGearInfo(g)
+            if info.kind == "gear" then
+                info.upgLvl = GetUpgradeLevel(g)
+                gears[#gears + 1] = info
+                if firstGuid and CleanGuid(g) == CleanGuid(firstGuid) then
+                    firstStillHere = true
+                end
+            elseif info.kind == "crystal" then
+                crystals[#crystals + 1] = info
+            end
+        end
+
+        if #gears == 0 then
+            firstGearByBox[boxGuid] = nil
+            return
+        end
+
+        -- Pick main target gear:
+        -- 1 gear -> unambiguous; multiple gears -> first gear dropped in box, else highest upgraded / highest rarity
+        local target = nil
+        if #gears == 1 then
+            target = gears[1]
+        elseif firstStillHere then
+            for _, g in ipairs(gears) do
+                if CleanGuid(g.guid) == CleanGuid(firstGuid) then
+                    target = g
+                    break
+                end
+            end
+        end
+        if not target then
+            table.sort(gears, function(a, b)
+                if a.upgLvl ~= b.upgLvl then return a.upgLvl > b.upgLvl end
+                return a.rank > b.rank
+            end)
+            target = gears[1]
+        end
+
+        local host = Osi.GetHostCharacter()
+        local curLvl = target.upgLvl or 0
+        if curLvl >= 3 then
+            if host and host ~= "" then
+                pcall(Osi.ToInventory, target.guid, host, 1, 1, 0)
+            end
+            firstGearByBox[boxGuid] = nil
+            Ext.Utils.Print("[装备强化匣] 该装备已达到最高强化等级 (+3)，已退回主角背包。")
+            return
+        end
+
+        local minReqRank = math.max(1, target.rank)
+        local need = UPGRADE_COSTS[curLvl] or 2
+
+        -- Gather eligible fodder (other non-story gears of rank >= minReqRank, plus crystals of rank >= minReqRank)
+        -- Prefer exact/lowest eligible rank first so higher crystals aren't wasted!
+        local eligible = {}
+        for _, g in ipairs(gears) do
+            if g.guid ~= target.guid and not g.isStory and g.rank >= minReqRank then
+                eligible[#eligible + 1] = { kind = "gear", guid = g.guid, rank = g.rank, amount = 1 }
+            end
+        end
+        for _, c in ipairs(crystals) do
+            if c.rank >= minReqRank then
+                eligible[#eligible + 1] = { kind = "crystal", guid = c.guid, rank = c.rank, amount = c.amount }
+            end
+        end
+
+        table.sort(eligible, function(a, b)
+            if a.rank ~= b.rank then return a.rank < b.rank end
+            -- Prefer consuming crystals of matching tier before extra gear if same rank
+            if a.kind ~= b.kind then return a.kind == "crystal" end
+            return false
+        end)
+
+        local totalAvail = 0
+        for _, e in ipairs(eligible) do totalAvail = totalAvail + e.amount end
+        if totalAvail < need then
+            return -- Wait quietly until enough crystals/fodder are added
+        end
+
+        local plan = {}
+        local rem = need
+        for _, e in ipairs(eligible) do
+            if rem <= 0 then break end
+            if e.kind == "gear" then
+                plan[#plan + 1] = { kind = "gear", guid = e.guid }
+                rem = rem - 1
+            else
+                local take = math.min(rem, e.amount)
+                plan[#plan + 1] = { kind = "crystal", guid = e.guid, take = take }
+                rem = rem - take
+            end
+        end
+
+        local nextLvl = curLvl + 1
+        local statusId = "HB_UPG_" .. target.category .. "_" .. nextLvl
+
+        ConsumeUnits(plan)
+        pcall(Osi.ApplyStatus, target.guid, statusId, -1.0, 1)
+        firstGearByBox[boxGuid] = nil
+
+        if host and host ~= "" then
+            pcall(Osi.ToInventory, target.guid, host, 1, 1, 0)
+        end
+
+        Ext.Timer.WaitFor(200, function()
+            pcall(SyncAllPartyForgeBonuses)
+        end)
+
+        Ext.Utils.Print(string.format("[装备强化匣] 强化成功！%s 已升级至 +%d（消耗 %d 个材料），已退回主角背包。", target.statId or "装备", nextLvl, need))
+    end)
+    if not ok then
+        Ext.Utils.PrintWarning("[HomeBrewForge] Upgrade error: " .. tostring(err))
+    end
+    Ext.Timer.WaitFor(250, function() busyContainers[boxGuid] = nil end)
+end
+
+-- =========================================================
+-- Inventory Event Listeners & Session Bootstrap
+-- =========================================================
+Ext.Osiris.RegisterListener("AddedTo", 3, "after", function(itemGuid, containerGuid, _)
+    pcall(function()
+        if not containerGuid or containerGuid == "" then return end
+        local cTpl = GetItemTemplateGuid(containerGuid)
+        if cTpl == FUSION_BOX_TPL then
+            if pendingFusion[containerGuid] then return end
+            pendingFusion[containerGuid] = true
+            Ext.Timer.WaitFor(180, function()
+                pendingFusion[containerGuid] = nil
+                ProcessFusionBox(containerGuid)
+            end)
+        elseif cTpl == UPGRADE_BOX_TPL then
+            -- Remember first gear dropped into an empty-of-gear upgrade box
+            if not firstGearByBox[containerGuid] then
+                local info = GetItemGearInfo(itemGuid)
+                if info.kind == "gear" then
+                    firstGearByBox[containerGuid] = itemGuid
+                end
+            end
+            if pendingUpgrade[containerGuid] then return end
+            pendingUpgrade[containerGuid] = true
+            Ext.Timer.WaitFor(180, function()
+                pendingUpgrade[containerGuid] = nil
+                ProcessUpgradeBox(containerGuid)
+            end)
+        end
+    end)
+end)
+
+Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(_, _)
+    Ext.Timer.WaitFor(800, function()
+        pcall(EnsureForgeBoxes)
+        pcall(SyncAllPartyForgeBonuses)
+    end)
+end)
+
+Ext.Events.SessionLoaded:Subscribe(function()
+    Ext.Timer.WaitFor(1200, function()
+        pcall(EnsureForgeBoxes)
+        pcall(SyncAllPartyForgeBonuses)
+    end)
+end)

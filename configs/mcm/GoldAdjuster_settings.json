@@ -1,0 +1,7 @@
+{
+    "general": {
+        "enable_mod": true,
+        "gold_drop_multiplier": 1,
+        "merchant_fixed_gold": true
+    }
+}
