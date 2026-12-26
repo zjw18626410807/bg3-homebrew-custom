@@ -399,13 +399,40 @@ local function PickTierByActAndRank(act, rank, enemyLevel)
     end
 end
 
-local function RollDropCount()
-    -- 1% -> 3, 10% -> 2, 50% -> 1, 39% -> 0
+local function RollGearDropCount(rank)
     local r = Ext.Math.Random(1, 100)
-    if r <= 1 then return 3
-    elseif r <= 11 then return 2
-    elseif r <= 61 then return 1
-    else return 0 end
+    if rank == "boss" then
+        -- 100% guaranteed: 30% -> 2 items, 70% -> 1 item
+        return (r <= 30) and 2 or 1
+    elseif rank == "elite" then
+        -- 10% -> 2 items, 50% -> 1 item, 40% -> 0
+        if r <= 10 then return 2
+        elseif r <= 60 then return 1
+        else return 0 end
+    else
+        -- normal: 3% -> 2 items, 20% -> 1 item, 77% -> 0
+        if r <= 3 then return 2
+        elseif r <= 23 then return 1
+        else return 0 end
+    end
+end
+
+local function RollCrystalDropCount(rank)
+    local r = Ext.Math.Random(1, 100)
+    if rank == "boss" then
+        -- 100% guaranteed: 50% -> 2 crystals, 50% -> 1 crystal
+        return (r <= 50) and 2 or 1
+    elseif rank == "elite" then
+        -- 15% -> 2 crystals, 60% -> 1 crystal, 25% -> 0
+        if r <= 15 then return 2
+        elseif r <= 75 then return 1
+        else return 0 end
+    else
+        -- normal: 5% -> 2 crystals, 25% -> 1 crystal, 70% -> 0
+        if r <= 5 then return 2
+        elseif r <= 30 then return 1
+        else return 0 end
+    end
 end
 
 local function ShouldDropLoot(character)
@@ -427,8 +454,8 @@ Ext.Osiris.RegisterListener("Died", 1, "after", function(character)
         local rank = GetEnemyRank(character)
         local enemyLevel = Osi.GetLevel(character) or 1
 
-        -- 1) Equipment drop roll
-        local gearCount = RollDropCount()
+        -- 1) Tiered Equipment drop roll
+        local gearCount = RollGearDropCount(rank)
         if gearCount > 0 then
             local dropped = GetDroppedTable()
             local changed = false
@@ -443,8 +470,8 @@ Ext.Osiris.RegisterListener("Died", 1, "after", function(character)
             if changed then SaveDroppedTable(dropped) end
         end
 
-        -- 2) Independent Fusion Crystal drop roll (same 50% / 10% / 1% drop rate)
-        local cryCount = RollDropCount()
+        -- 2) Independent Tiered Fusion Crystal drop roll
+        local cryCount = RollCrystalDropCount(rank)
         if cryCount > 0 then
             for _ = 1, cryCount do
                 local tier = PickTierByActAndRank(act, rank, enemyLevel)
