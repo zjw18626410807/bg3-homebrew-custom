@@ -1,3 +1,12 @@
+new entry "HB_PING_UI"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "h11d40004g3c6bg4e05gb841g9052d0010001;1"
+data "Icon" "Action_Transmutation_CreateTransmutersStone"
+data "StackId" "HB_PING_UI"
+data "StackType" "Overwrite"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;ApplyToDead;IgnoreResting"
+
 new entry "HB_PING_FUSION"
 type "StatusData"
 data "StatusType" "BOOST"
