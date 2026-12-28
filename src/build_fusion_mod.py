@@ -28,13 +28,15 @@ HANDLES = {
     "UBOX_DESC":  ("h11b20002g3c6bg4e05gb841g9052d0010002", "将 1 件想强化的装备与同品质(或更高)的融合水晶/废装备放入此匣，确认无误后点击技能栏【执行装备强化】按钮：+1/+2/+3 分别消耗 2/3/4 个材料，多余水晶原样保留，强化完成后主装备自动退回背包。不会自动误吞！"),
 
     # Active hotbar button spells
-    "SP_FUS_NAME": ("h11d40001g3c6bg4e05gb841g9052d0010001", "【执行装备融合】"),
-    "SP_FUS_DESC": ("h11d40001g3c6bg4e05gb841g9052d0010002", "主动触发【装备融合匣】：消耗匣内 3 件废装备/融合水晶（可混搭），融合生成 1 件随机装备并发送到你的背包（3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙）。0 消耗、无冷却，每次只融合 1 组。"),
-    "SP_UPG_NAME": ("h11d40002g3c6bg4e05gb841g9052d0010001", "【执行装备强化】"),
-    "SP_UPG_DESC": ("h11d40002g3c6bg4e05gb841g9052d0010002", "主动触发【装备强化匣】：消耗匣内 2/3/4 个同品质(或更高)融合水晶或废装备，将主装备永久强化至 +1/+2/+3 并自动退回背包。0 消耗、无冷却，多余水晶原样保留。"),
+    "SP_FUS_NAME":  ("h11d40001g3c6bg4e05gb841g9052d0010001", "【执行装备融合】"),
+    "SP_FUS_DESC":  ("h11d40001g3c6bg4e05gb841g9052d0010002", "主动触发【装备融合匣】：一键批量融合匣内全部废装备与融合水晶（优先同品质 3 合 1：3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙，剩余混搭按品质加权），生成的新装备全部发送到你的背包。0 消耗、无冷却。"),
+    "SP_UPG_NAME":  ("h11d40002g3c6bg4e05gb841g9052d0010001", "【执行装备强化】"),
+    "SP_UPG_DESC":  ("h11d40002g3c6bg4e05gb841g9052d0010002", "主动触发【装备强化匣】：消耗匣内 2/3/4 个同品质(或更高)融合水晶或废装备，将主装备永久强化至 +1/+2/+3 并自动退回背包。0 消耗、无冷却，多余水晶原样保留。"),
+    "SP_WFUS_NAME": ("h11d40003g3c6bg4e05gb841g9052d0010001", "【一键融合杂物】"),
+    "SP_WFUS_DESC": ("h11d40003g3c6bg4e05gb841g9052d0010002", "免拖动神技！无需拖进融合匣：自动扫描全队背包中标记为「杂物」的未穿戴魔法装备（绿/蓝/紫/橙），严格按同品质 3 合 1 一次性全部批量融合升级（3绿→蓝、3蓝→紫、3紫→橙、3橙→重铸新橙），新装备全部发给施法者。自动保护普通白装、剧情物品、消耗品、已穿戴装备与已强化装备，不足 3 件的零头原样保留。"),
 
     # Overhead feedback messages
-    "MSG_FUS_OK":   ("h11e50001g3c6bg4e05gb841g9052d0010001", "装备融合成功！"),
+    "MSG_FUS_OK":   ("h11e50001g3c6bg4e05gb841g9052d0010001", "装备批量融合成功！"),
     "MSG_FUS_LOW":  ("h11e50002g3c6bg4e05gb841g9052d0010001", "融合材料不足（需放入3个）"),
     "MSG_FUS_NO":   ("h11e50003g3c6bg4e05gb841g9052d0010001", "背包中未找到【装备融合匣】"),
     "MSG_UPG_OK":   ("h11e50004g3c6bg4e05gb841g9052d0010001", "装备强化成功！"),
@@ -42,6 +44,8 @@ HANDLES = {
     "MSG_UPG_LOW":  ("h11e50006g3c6bg4e05gb841g9052d0010001", "强化材料不足（+1/+2/+3 需 2/3/4 个同阶或高阶水晶/废装）"),
     "MSG_UPG_MAX":  ("h11e50007g3c6bg4e05gb841g9052d0010001", "该装备已达最高强化等级 (+3)"),
     "MSG_UPG_NO":   ("h11e50008g3c6bg4e05gb841g9052d0010001", "背包中未找到【装备强化匣】"),
+    "MSG_WFUS_OK":  ("h11e50009g3c6bg4e05gb841g9052d0010001", "杂物批量融合成功！"),
+    "MSG_WFUS_LOW": ("h11e50010g3c6bg4e05gb841g9052d0010001", "没有满3件的同品质魔法杂物"),
 
     # Upgrade Statuses
     "WPN1_NAME": ("h11c30001g3c6bg4e05gb841g9052d0010001", "【锻造强化 +1】"),
@@ -241,6 +245,26 @@ data "PreviewCursor" "Cast"
 data "CastTextEvent" "Cast"
 data "SpellFlags" "IgnoreSilence;Stealth;Invisible;ImmediateCast;AllowMoveAndCast;UnavailableInDialogs"
 data "Sheathing" "DontChange"
+
+new entry "Shout_HB_TriggerWareFusion"
+type "SpellData"
+data "SpellType" "Shout"
+data "Level" "0"
+data "AIFlags" "CanNotUse"
+data "SpellProperties" "ApplyStatus(SELF,HB_PING_WFUSION,100,0)"
+data "TargetConditions" "Self()"
+data "Icon" "statIcons_ArcaneAcuity"
+data "DisplayName" "{HANDLES['SP_WFUS_NAME'][0]};1"
+data "Description" "{HANDLES['SP_WFUS_DESC'][0]};1"
+data "CastSound" "Action_Cast_Surge"
+data "TargetSound" "Action_Impact_Surge"
+data "SpellAnimation" "dd86aa43-8189-4d9f-9a5c-454b5fe4a197,,;,,;39daf365-ec06-49a8-81f3-9032640699d7,,;5c400e93-0266-499c-a2e1-75d53358460f,,;cc5b0caf-3ed1-4711-a50d-11dc3f1fdc6a,,;,,;1715b877-4512-472e-9bd0-fd568a112e90,,;,,;,,"
+data "VerbalIntent" "Utility"
+data "SpellStyleGroup" "Intent"
+data "PreviewCursor" "Cast"
+data "CastTextEvent" "Cast"
+data "SpellFlags" "IgnoreSilence;Stealth;Invisible;ImmediateCast;AllowMoveAndCast;UnavailableInDialogs"
+data "Sheathing" "DontChange"
 '''
 
 
@@ -270,18 +294,21 @@ def build_status_boost_txt() -> str:
     msg_flags  = "ForceOverhead;DisablePortraitIndicator;DisableCombatlog"
 
     # Silent trigger ping statuses for guaranteed spell-cast detection
-    add_status("HB_PING_FUSION",  "SP_FUS_NAME", None, "statIcons_ArcaneSynergy",         "", "HB_PING_FUS", char_flags)
-    add_status("HB_PING_UPGRADE", "SP_UPG_NAME", None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_PING_UPG", char_flags)
+    add_status("HB_PING_FUSION",  "SP_FUS_NAME",  None, "statIcons_ArcaneSynergy",         "", "HB_PING_FUS",  char_flags)
+    add_status("HB_PING_UPGRADE", "SP_UPG_NAME",  None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_PING_UPG",  char_flags)
+    add_status("HB_PING_WFUSION", "SP_WFUS_NAME", None, "statIcons_ArcaneAcuity",          "", "HB_PING_WFUS", char_flags)
 
     # Overhead feedback toast statuses (floating Chinese text)
-    add_status("HB_MSG_FUSION_OK",   "MSG_FUS_OK",  None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Green")
-    add_status("HB_MSG_FUSION_LOW",  "MSG_FUS_LOW", None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Red")
-    add_status("HB_MSG_FUSION_NO",   "MSG_FUS_NO",  None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Red")
-    add_status("HB_MSG_UPGRADE_OK",  "MSG_UPG_OK",  None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Green")
-    add_status("HB_MSG_UPGRADE_NOG", "MSG_UPG_NOG", None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
-    add_status("HB_MSG_UPGRADE_LOW", "MSG_UPG_LOW", None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
-    add_status("HB_MSG_UPGRADE_MAX", "MSG_UPG_MAX", None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Gold")
-    add_status("HB_MSG_UPGRADE_NO",  "MSG_UPG_NO",  None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_FUSION_OK",   "MSG_FUS_OK",   None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Green")
+    add_status("HB_MSG_FUSION_LOW",  "MSG_FUS_LOW",  None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_FUSION_NO",   "MSG_FUS_NO",   None, "statIcons_ArcaneSynergy",         "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_UPGRADE_OK",  "MSG_UPG_OK",   None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Green")
+    add_status("HB_MSG_UPGRADE_NOG", "MSG_UPG_NOG",  None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_UPGRADE_LOW", "MSG_UPG_LOW",  None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_UPGRADE_MAX", "MSG_UPG_MAX",  None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Gold")
+    add_status("HB_MSG_UPGRADE_NO",  "MSG_UPG_NO",   None, "Spell_Abjuration_ArmorOfAgathys", "", "HB_FORGE_MSG", msg_flags, "Red")
+    add_status("HB_MSG_WFUS_OK",     "MSG_WFUS_OK",  None, "statIcons_ArcaneAcuity",          "", "HB_FORGE_MSG", msg_flags, "Green")
+    add_status("HB_MSG_WFUS_LOW",    "MSG_WFUS_LOW", None, "statIcons_ArcaneAcuity",          "", "HB_FORGE_MSG", msg_flags, "Red")
 
     # Item-level persistent upgrade statuses
     add_status("HB_UPG_WPN_1", "WPN1_NAME", "WPN1_DESC", "statIcons_ArcaneSynergy", "WeaponEnchantment(1)", "HB_FORGE_ITEM", item_flags)
@@ -348,6 +375,7 @@ local UPGRADE_BOX_TPL = "11b20002-3c6b-4e05-b841-9052d0010002"
 
 local SPELL_FUSION  = "Shout_HB_TriggerFusion"
 local SPELL_UPGRADE = "Shout_HB_TriggerUpgrade"
+local SPELL_WFUSION = "Shout_HB_TriggerWareFusion"
 
 local UPGRADE_COSTS = { [0] = 2, [1] = 3, [2] = 4 }
 
@@ -920,8 +948,8 @@ local function EnsureForgeBoxesAndSpells()
         Ext.Utils.Print("[HomeBrewForge] 已发放【装备强化匣】至主角背包")
     end
 
-    -- Grant the two 0-cost active buttons to the host character
-    for _, sp in ipairs({ SPELL_FUSION, SPELL_UPGRADE }) do
+    -- Grant the three 0-cost active buttons to the host character
+    for _, sp in ipairs({ SPELL_FUSION, SPELL_WFUSION, SPELL_UPGRADE }) do
         local okHas, has = pcall(Osi.HasSpell, host, sp)
         if not okHas or has ~= 1 then
             pcall(Osi.AddSpell, host, sp, 0, 1)
@@ -930,24 +958,26 @@ local function EnsureForgeBoxesAndSpells()
 end
 
 -- =========================================================
--- Active Fusion Trigger (Only runs when player clicks 【执行装备融合】!)
+-- Active Fusion Trigger (Batch-fuses ALL valid triples in 【装备融合匣】!)
 -- =========================================================
 local function ProcessFusionBox(boxGuid, casterGuid)
     if busyContainers[boxGuid] then return end
     busyContainers[boxGuid] = true
     local ok, err = pcall(function()
         local rawItems = GetContainerItems(boxGuid)
-        local gears = {}
-        local crystals = {}
+        -- Flatten every item/crystal stack into logical units for clean batch grouping
+        local byRank = { {}, {}, {}, {} }
         local totalUnits = 0
 
         for _, g in ipairs(rawItems) do
             local info = GetItemGearInfo(g)
-            if info.kind == "gear" and not info.isStory and info.rank >= 1 then
-                gears[#gears + 1] = info
+            if info.kind == "gear" and not info.isStory and info.rank >= 1 and info.rank <= 4 then
+                byRank[info.rank][#byRank[info.rank] + 1] = { kind = "gear", guid = info.guid, rank = info.rank }
                 totalUnits = totalUnits + 1
-            elseif info.kind == "crystal" then
-                crystals[#crystals + 1] = info
+            elseif info.kind == "crystal" and info.rank >= 1 and info.rank <= 4 then
+                for _ = 1, info.amount do
+                    byRank[info.rank][#byRank[info.rank] + 1] = { kind = "crystal", guid = info.guid, rank = info.rank }
+                end
                 totalUnits = totalUnits + info.amount
             end
         end
@@ -958,62 +988,225 @@ local function ProcessFusionBox(boxGuid, casterGuid)
             return
         end
 
-        table.sort(gears, function(a, b) return a.rank < b.rank end)
-        table.sort(crystals, function(a, b) return a.rank < b.rank end)
-
-        local plan = {}
-        local usedRanks = {}
-        local need = 3
-
-        for _, g in ipairs(gears) do
-            if need <= 0 then break end
-            plan[#plan + 1] = { kind = "gear", guid = g.guid }
-            usedRanks[#usedRanks + 1] = g.rank
-            need = need - 1
-        end
-        for _, c in ipairs(crystals) do
-            if need <= 0 then break end
-            local take = math.min(need, c.amount)
-            plan[#plan + 1] = { kind = "crystal", guid = c.guid, take = take }
-            for _ = 1, take do usedRanks[#usedRanks + 1] = c.rank end
-            need = need - take
+        -- 1. First form all same-tier triples (3绿->蓝, 3蓝->紫, 3紫->橙, 3橙->新橙)
+        local triples = {}
+        local leftovers = {}
+        for r = 1, 4 do
+            local bucket = byRank[r]
+            local idx = 1
+            while idx + 2 <= #bucket do
+                triples[#triples + 1] = { bucket[idx], bucket[idx + 1], bucket[idx + 2] }
+                idx = idx + 3
+            end
+            while idx <= #bucket do
+                leftovers[#leftovers + 1] = bucket[idx]
+                idx = idx + 1
+            end
         end
 
-        if #usedRanks < 3 then
+        -- 2. Then form mixed triples from any >=3 leftovers (weighted rarity)
+        local lIdx = 1
+        while lIdx + 2 <= #leftovers do
+            triples[#triples + 1] = { leftovers[lIdx], leftovers[lIdx + 1], leftovers[lIdx + 2] }
+            lIdx = lIdx + 3
+        end
+
+        if #triples == 0 then
             ShowOverheadMsg(casterGuid, "HB_MSG_FUSION_LOW")
             return
         end
 
-        local sum = usedRanks[1] + usedRanks[2] + usedRanks[3]
-        local targetFloat = (sum / 3.0) + 1.0
-        local baseRank = math.floor(targetFloat)
-        local frac = targetFloat - baseRank
-        local outRank = baseRank
-        if frac > 0.01 and (Ext.Math.Random(1, 100) <= math.floor(frac * 100 + 0.5)) then
-            outRank = outRank + 1
-        end
-        if outRank < 1 then outRank = 1 end
-        if outRank > 4 then outRank = 4 end
-
-        local outTier = TIER_ORDER[outRank]
+        local recipient = (casterGuid and casterGuid ~= "") and casterGuid or Osi.GetHostCharacter()
         local dropped = GetDroppedTable()
-        local sid, tpl = PickGearFromTier(outTier, dropped)
-        if not sid or not tpl then return end
+        local crystalTake = {}
+        local gearDelete = {}
+        local outputs = {}
 
+        for _, tri in ipairs(triples) do
+            local sum = tri[1].rank + tri[2].rank + tri[3].rank
+            local targetFloat = (sum / 3.0) + 1.0
+            local baseRank = math.floor(targetFloat)
+            local frac = targetFloat - baseRank
+            local outRank = baseRank
+            if frac > 0.01 and (Ext.Math.Random(1, 100) <= math.floor(frac * 100 + 0.5)) then
+                outRank = outRank + 1
+            end
+            if outRank < 1 then outRank = 1 end
+            if outRank > 4 then outRank = 4 end
+
+            local outTier = TIER_ORDER[outRank]
+            local sid, tpl = PickGearFromTier(outTier, dropped)
+            if sid and tpl then
+                outputs[#outputs + 1] = { sid = sid, tpl = tpl, tier = outTier }
+                for _, u in ipairs(tri) do
+                    if u.kind == "gear" then
+                        gearDelete[#gearDelete + 1] = u.guid
+                    elseif u.kind == "crystal" then
+                        crystalTake[u.guid] = (crystalTake[u.guid] or 0) + 1
+                    end
+                end
+            end
+        end
+
+        if #outputs == 0 then return end
+
+        local plan = {}
+        for _, g in ipairs(gearDelete) do
+            plan[#plan + 1] = { kind = "gear", guid = g }
+        end
+        for cg, cnt in pairs(crystalTake) do
+            plan[#plan + 1] = { kind = "crystal", guid = cg, take = cnt }
+        end
         ConsumeUnits(plan)
         SaveDroppedTable(dropped)
 
-        local recipient = (casterGuid and casterGuid ~= "") and casterGuid or Osi.GetHostCharacter()
         if recipient and recipient ~= "" then
-            Osi.TemplateAddTo(tpl, recipient, 1, 1)
+            for _, out in ipairs(outputs) do
+                Osi.TemplateAddTo(out.tpl, recipient, 1, 1)
+            end
             ShowOverheadMsg(recipient, "HB_MSG_FUSION_OK")
-            Ext.Utils.Print(string.format("[装备融合匣] 融合成功！生成 %s 装备：%s", TIER_CN[outTier] or outTier, sid))
+            Ext.Utils.Print(string.format("[装备融合匣] 一键批量融合完成：共生成 %d 件新装备！", #outputs))
         end
     end)
     if not ok then
         Ext.Utils.PrintWarning("[HomeBrewForge] Fusion error: " .. tostring(err))
     end
     Ext.Timer.WaitFor(200, function() busyContainers[boxGuid] = nil end)
+end
+
+-- =========================================================
+-- Zero-Drag Ware Fusion (Fuses ALL marked Wares magic gear across party!)
+-- =========================================================
+local function IsItemMarkedAsWare(itemGuid)
+    local ent = Ext.Entity.Get(itemGuid)
+    if not ent or not ent.ServerItem then return false end
+    return SafeRead(ent.ServerItem, "DontAddToHotbar") == true
+end
+
+local function CollectPartyEquippedSet()
+    local eq = {}
+    local ok, party = pcall(Ext.Entity.GetAllEntitiesWithComponent, "PartyMember")
+    if not ok or not party then return eq end
+    for _, ent in pairs(party) do
+        if ent and ent.Uuid and ent.Uuid.EntityUuid then
+            local cid = ent.Uuid.EntityUuid
+            for _, slot in ipairs(EQUIP_SLOTS) do
+                local okE, it = pcall(Osi.GetEquippedItem, cid, slot)
+                if okE and it and it ~= "" then
+                    eq[it] = true
+                    eq[CleanGuid(it)] = true
+                end
+            end
+        end
+    end
+    return eq
+end
+
+local function CollectWareGearRecursive(containerGuid, equippedSet, seen, outByRank, depth)
+    if depth > 2 or not containerGuid or containerGuid == "" then return end
+    local items = GetContainerItems(containerGuid)
+    for _, g in ipairs(items) do
+        if not seen[g] then
+            seen[g] = true
+            local tpl = GetItemTemplateGuid(g)
+            if tpl ~= FUSION_BOX_TPL and tpl ~= UPGRADE_BOX_TPL then
+                local isEq = equippedSet[g] or equippedSet[CleanGuid(g)]
+                if not isEq then
+                    local okEq, eqFlag = pcall(Osi.IsEquipped, g)
+                    if okEq and eqFlag == 1 then isEq = true end
+                end
+                if not isEq then
+                    if IsItemMarkedAsWare(g) then
+                        local info = GetItemGearInfo(g)
+                        if info.kind == "gear" and not info.isStory and info.rank >= 1 and info.rank <= 4 then
+                            local upgLvl = GetUpgradeLevel(g)
+                            if upgLvl == 0 then
+                                outByRank[info.rank][#outByRank[info.rank] + 1] = info
+                            end
+                        end
+                    else
+                        -- Descend into regular sorting bags (never into forge boxes)
+                        local e = Ext.Entity.Get(g)
+                        if e and e.InventoryOwner and e.InventoryOwner.Inventories then
+                            CollectWareGearRecursive(g, equippedSet, seen, outByRank, depth + 1)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+local function ProcessWareFusion(casterGuid)
+    if busyContainers["__WARE_FUSION__"] then return end
+    busyContainers["__WARE_FUSION__"] = true
+    local ok, err = pcall(function()
+        local equippedSet = CollectPartyEquippedSet()
+        local seen = {}
+        local byRank = { {}, {}, {}, {} }
+
+        local okP, party = pcall(Ext.Entity.GetAllEntitiesWithComponent, "PartyMember")
+        if okP and party then
+            for _, ent in pairs(party) do
+                if ent and ent.Uuid and ent.Uuid.EntityUuid then
+                    CollectWareGearRecursive(ent.Uuid.EntityUuid, equippedSet, seen, byRank, 0)
+                end
+            end
+        elseif casterGuid and casterGuid ~= "" then
+            CollectWareGearRecursive(casterGuid, equippedSet, seen, byRank, 0)
+        end
+
+        -- Strictly same-tier 3-to-1 triples (never mixes 2 Legendaries + 1 Green!)
+        local triples = {}
+        for r = 1, 4 do
+            local bucket = byRank[r]
+            local idx = 1
+            while idx + 2 <= #bucket do
+                triples[#triples + 1] = { rank = r, items = { bucket[idx], bucket[idx + 1], bucket[idx + 2] } }
+                idx = idx + 3
+            end
+        end
+
+        if #triples == 0 then
+            ShowOverheadMsg(casterGuid, "HB_MSG_WFUS_LOW")
+            Ext.Utils.Print("[一键融合杂物] 未找到满 3 件的同品质已标记杂物装备。")
+            return
+        end
+
+        local recipient = (casterGuid and casterGuid ~= "") and casterGuid or Osi.GetHostCharacter()
+        local dropped = GetDroppedTable()
+        local plan = {}
+        local outputs = {}
+
+        for _, tri in ipairs(triples) do
+            local outRank = math.min(4, tri.rank + 1)
+            local outTier = TIER_ORDER[outRank]
+            local sid, tpl = PickGearFromTier(outTier, dropped)
+            if sid and tpl then
+                outputs[#outputs + 1] = { sid = sid, tpl = tpl, tier = outTier }
+                for _, itemInfo in ipairs(tri.items) do
+                    plan[#plan + 1] = { kind = "gear", guid = itemInfo.guid }
+                end
+            end
+        end
+
+        if #outputs == 0 then return end
+
+        ConsumeUnits(plan)
+        SaveDroppedTable(dropped)
+
+        if recipient and recipient ~= "" then
+            for _, out in ipairs(outputs) do
+                Osi.TemplateAddTo(out.tpl, recipient, 1, 1)
+            end
+            ShowOverheadMsg(recipient, "HB_MSG_WFUS_OK")
+            Ext.Utils.Print(string.format("[一键融合杂物] 批量融合完成！消耗 %d 件杂物装备，生成 %d 件新装备！", #outputs * 3, #outputs))
+        end
+    end)
+    if not ok then
+        Ext.Utils.PrintWarning("[HomeBrewForge] WareFusion error: " .. tostring(err))
+    end
+    Ext.Timer.WaitFor(250, function() busyContainers["__WARE_FUSION__"] = nil end)
 end
 
 -- =========================================================
@@ -1196,6 +1389,8 @@ local function DispatchForgeAction(caster, action)
             return
         end
         ProcessFusionBox(boxGuid, caster)
+    elseif action == "wfusion" then
+        ProcessWareFusion(caster)
     elseif action == "upgrade" then
         local boxGuid = FindBoxForCaster(caster, UPGRADE_BOX_TPL)
         if not boxGuid then
@@ -1211,6 +1406,8 @@ Ext.Osiris.RegisterListener("UsingSpell", 5, "after", function(caster, spell, _,
     pcall(function()
         if spell == SPELL_FUSION then
             DispatchForgeAction(caster, "fusion")
+        elseif spell == SPELL_WFUSION then
+            DispatchForgeAction(caster, "wfusion")
         elseif spell == SPELL_UPGRADE then
             DispatchForgeAction(caster, "upgrade")
         end
@@ -1221,6 +1418,8 @@ Ext.Osiris.RegisterListener("CastedSpell", 5, "after", function(caster, spell, _
     pcall(function()
         if spell == SPELL_FUSION then
             DispatchForgeAction(caster, "fusion")
+        elseif spell == SPELL_WFUSION then
+            DispatchForgeAction(caster, "wfusion")
         elseif spell == SPELL_UPGRADE then
             DispatchForgeAction(caster, "upgrade")
         end
@@ -1231,6 +1430,8 @@ Ext.Osiris.RegisterListener("StatusApplied", 4, "after", function(target, status
     pcall(function()
         if status == "HB_PING_FUSION" then
             DispatchForgeAction(target, "fusion")
+        elseif status == "HB_PING_WFUSION" then
+            DispatchForgeAction(target, "wfusion")
         elseif status == "HB_PING_UPGRADE" then
             DispatchForgeAction(target, "upgrade")
         end
