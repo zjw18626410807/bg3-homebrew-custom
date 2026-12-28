@@ -79,10 +79,10 @@ local function RebuildFusionList()
     tbl.RowBg = true
     tbl.Borders = true
     tbl.SizingStretchProp = true
-    tbl:AddColumn("选", nil, 0.5)
-    tbl:AddColumn("品质", nil, 0.7)
-    tbl:AddColumn("装备名称", nil, 4.2)
-    tbl:AddColumn("归属 / 标记", nil, 1.8)
+    tbl:AddColumn("选", nil, 1)
+    tbl:AddColumn("品质", nil, 2)
+    tbl:AddColumn("装备名称", nil, 10)
+    tbl:AddColumn("归属 / 标记", nil, 4)
 
     local visibleItems = {}
     for _, item in ipairs(state.fusables or {}) do
@@ -149,11 +149,11 @@ local function RebuildUpgradeList()
     tbl.RowBg = true
     tbl.Borders = true
     tbl.SizingStretchProp = true
-    tbl:AddColumn("品质", nil, 0.7)
-    tbl:AddColumn("装备名称", nil, 3.3)
-    tbl:AddColumn("状态 / 归属", nil, 1.5)
-    tbl:AddColumn("强化", nil, 0.7)
-    tbl:AddColumn("一键强化", nil, 1.8)
+    tbl:AddColumn("品质", nil, 2)
+    tbl:AddColumn("装备名称", nil, 9)
+    tbl:AddColumn("状态 / 归属", nil, 4)
+    tbl:AddColumn("强化", nil, 2)
+    tbl:AddColumn("一键强化", nil, 5)
 
     local shown = 0
     for idx, item in ipairs(state.upgradeables or {}) do
@@ -356,7 +356,7 @@ local function CreateForgeWindow()
 
     ui.fuseListWin = tabFuse:AddChildWindow("HBFuseListChild")
     ui.fuseListWin.Size = { 0, 265 }
-    ui.fuseListWin.Border = true
+    ui.fuseListWin:SetColor("ChildBg", { 0.08, 0.09, 0.12, 0.85 })
 
     ui.fuseCountTxt = tabFuse:AddText("已选 0 件（可融合 0 组）")
     ui.fuseCountTxt:SetColor("Text", COL_GOLD)
@@ -400,11 +400,15 @@ local function CreateForgeWindow()
 
     ui.upgListWin = tabUpg:AddChildWindow("HBUpgListChild")
     ui.upgListWin.Size = { 0, 420 }
-    ui.upgListWin.Border = true
+    ui.upgListWin:SetColor("ChildBg", { 0.08, 0.09, 0.12, 0.85 })
 end
 
 local function ToggleForgeWindow(forceOpen)
-    CreateForgeWindow()
+    local ok, err = pcall(CreateForgeWindow)
+    if not ok then
+        Ext.Utils.PrintError("[HBForge] CreateForgeWindow error: " .. tostring(err))
+        return
+    end
     if forceOpen == true then
         ui.win.Open = true
     else
@@ -414,6 +418,8 @@ local function ToggleForgeWindow(forceOpen)
         RequestRefresh()
     end
 end
+
+Ext.Utils.Print("[HBForge] Client Forge UI loaded! Press F9 or click 【打开融合强化工坊】.")
 
 Ext.RegisterNetListener(CH_OPEN_UI, function(_, _, _)
     pcall(ToggleForgeWindow, true)

@@ -364,14 +364,17 @@ local UPGRADE_COSTS = { [0] = 2, [1] = 3, [2] = 4 }
 
 local EQUIP_SLOTS = {
     "Breast", "Helmet", "Cloak", "Gloves", "Boots", "Amulet", "Ring", "Ring2",
-    "Melee Main Weapon", "Melee Offhand Weapon", "Ranged Main Weapon", "Ranged Offhand Weapon"
+    "Melee Main Weapon", "Melee Offhand Weapon", "Ranged Main Weapon", "Ranged Offhand Weapon",
+    "MusicalInstrument"
+}
+local SKIP_SLOTS = {
+    VanityBody = true, VanityBoots = true, Underwear = true,
 }
 local ARMOR_SLOTS = {
     Breast = true,
     ["Melee Offhand Weapon"] = true,
-}
-local ACC_SLOTS = {
-    Helmet = true, Cloak = true, Gloves = true, Boots = true, Amulet = true, Ring = true,
+    MeleeOffHand = true,
+    Shield = true,
 }
 
 local firstGearByBox = {}
@@ -401,46 +404,69 @@ local function CleanGuid(s)
     return g and g:lower() or s:lower()
 end
 
-local function ResolveStackRoot(itemGuid)
+-- Returns: stackKey (dedup key), sampleGuid (real item entity with Template/Stats), stackRootEnt (if stacked), amount
+local function ResolveStackInfo(itemGuid)
     local ent = Ext.Entity.Get(itemGuid)
-    if not ent then return itemGuid, nil end
-    if ent.InventoryStackMember and ent.InventoryStackMember.Stack then
-        local root = ent.InventoryStackMember.Stack
-        if root and root.Uuid and root.Uuid.EntityUuid then
-            return root.Uuid.EntityUuid, root
-        end
-    end
-    return itemGuid, ent
-end
+    if not ent then return itemGuid, itemGuid, nil, 1 end
 
-local function GetStackAmountSafe(itemGuid)
-    local rootGuid, rootEnt = ResolveStackRoot(itemGuid)
-    if rootEnt and rootEnt.InventoryStack and rootEnt.InventoryStack.Elements then
-        local n = #rootEnt.InventoryStack.Elements
-        if n >= 1 then return n end
+    local rootEnt = nil
+    if ent.InventoryStack and ent.InventoryStack.Elements then
+        rootEnt = ent
+    elseif ent.InventoryStackMember and ent.InventoryStackMember.Stack then
+        rootEnt = ent.InventoryStackMember.Stack
     end
-    local ok, exact, total = pcall(Osi.GetStackAmount, rootGuid)
+
+    if rootEnt and rootEnt.InventoryStack and rootEnt.InventoryStack.Elements then
+        local elems = rootEnt.InventoryStack.Elements
+        local cnt = #elems
+        local rootUuid = (rootEnt.Uuid and rootEnt.Uuid.EntityUuid) or itemGuid
+        -- Pick a real member entity (which always has ServerItem/Data/Template)
+        local sampleGuid = itemGuid
+        if ent == rootEnt and cnt >= 1 and elems[1] and elems[1].Uuid and elems[1].Uuid.EntityUuid then
+            sampleGuid = elems[1].Uuid.EntityUuid
+        end
+        return rootUuid, sampleGuid, rootEnt, (cnt >= 1 and cnt or 1)
+    end
+
+    local ok, exact, total = pcall(Osi.GetStackAmount, itemGuid)
+    local amt = 1
     if ok then
         local eNum = tonumber(exact) or 0
         local tNum = tonumber(total) or 0
         local best = (tNum > eNum) and tNum or eNum
-        if best >= 1 then return best end
+        if best >= 1 then amt = best end
     end
-    return 1
+    return itemGuid, itemGuid, nil, amt
+end
+
+local function ResolveStackRoot(itemGuid)
+    local _, sampleGuid = ResolveStackInfo(itemGuid)
+    return sampleGuid
+end
+
+local function GetStackAmountSafe(itemGuid)
+    local _, _, _, amt = ResolveStackInfo(itemGuid)
+    return amt
 end
 
 local function DestroyItemOrStack(itemGuid, count)
     count = count or 1
     if count <= 0 then return true end
-    local rootGuid, rootEnt = ResolveStackRoot(itemGuid)
+    local stackKey, sampleGuid, rootEnt, stackSize = ResolveStackInfo(itemGuid)
     if not rootEnt or not rootEnt.InventoryStack or not rootEnt.InventoryStack.Elements then
-        pcall(Osi.RequestDelete, rootGuid)
+        pcall(Osi.RequestDelete, sampleGuid)
         return true
     end
     local elements = rootEnt.InventoryStack.Elements
-    local stackSize = #elements
-    if stackSize == 0 or count >= stackSize then
-        pcall(Osi.RequestDelete, rootGuid)
+    local realSize = #elements
+    local rootUuid = (rootEnt.Uuid and rootEnt.Uuid.EntityUuid) or stackKey
+    if realSize == 0 or count >= realSize then
+        pcall(Osi.RequestDelete, rootUuid)
+        for _, stackEnt in pairs(elements) do
+            if stackEnt and stackEnt.Uuid and stackEnt.Uuid.EntityUuid then
+                pcall(Osi.RequestDelete, stackEnt.Uuid.EntityUuid)
+            end
+        end
         return true
     end
     local deleted = 0
@@ -448,14 +474,14 @@ local function DestroyItemOrStack(itemGuid, count)
         if deleted >= count then break end
         if stackEnt and stackEnt.Uuid and stackEnt.Uuid.EntityUuid then
             local suid = stackEnt.Uuid.EntityUuid
-            if suid ~= rootGuid then
+            if suid ~= rootUuid then
                 pcall(Osi.RequestDelete, suid)
                 deleted = deleted + 1
             end
         end
     end
-    if deleted < count and (stackSize - deleted) <= 1 then
-        pcall(Osi.RequestDelete, rootGuid)
+    if deleted < count and (realSize - deleted) <= 1 then
+        pcall(Osi.RequestDelete, rootUuid)
     end
     return true
 end
@@ -473,13 +499,13 @@ local function GetItemTemplateGuid(itemGuid)
 end
 
 local function GetItemStatsId(itemGuid)
-    local ok, sid = pcall(Osi.GetStatString, itemGuid)
-    if ok and type(sid) == "string" and sid ~= "" then
-        return sid
-    end
     local e = Ext.Entity.Get(itemGuid)
     if e and e.Data and e.Data.StatsId and e.Data.StatsId ~= "" then
         return e.Data.StatsId
+    end
+    local ok, sid = pcall(Osi.GetStatString, itemGuid)
+    if ok and type(sid) == "string" and sid ~= "" then
+        return sid
     end
     return nil
 end
@@ -584,9 +610,11 @@ local function GetItemGearInfo(itemGuid)
         category = "WPN"
     elseif stype == "Armor" then
         local slot = tostring(SafeRead(stat, "Slot") or "")
-        if ARMOR_SLOTS[slot] then
+        if SKIP_SLOTS[slot] then
+            return { kind = "other", guid = rootGuid }
+        elseif ARMOR_SLOTS[slot] then
             category = "ARM"
-        elseif ACC_SLOTS[slot] then
+        else
             category = "ACC"
         end
     end
@@ -595,8 +623,21 @@ local function GetItemGearInfo(itemGuid)
         return { kind = "other", guid = rootGuid }
     end
 
-    local rarity = tostring(SafeRead(stat, "Rarity") or "Common")
+    local rarity = tostring(SafeRead(stat, "Rarity") or "")
     local rank = TIER_RANK[rarity] or 0
+    if rank == 0 then
+        local ent = Ext.Entity.Get(rootGuid)
+        if ent and ent.Value then
+            local vr = SafeRead(ent.Value, "Rarity")
+            if type(vr) == "number" and vr >= 1 and vr <= 4 then
+                rank = vr
+                rarity = TIER_ORDER[vr]
+            elseif type(vr) == "string" and TIER_RANK[vr] then
+                rank = TIER_RANK[vr]
+                rarity = vr
+            end
+        end
+    end
     local isStory = false
     local okSt, st = pcall(Osi.IsStoryItem, rootGuid)
     if okSt and st == 1 then isStory = true end
@@ -613,7 +654,7 @@ local function GetItemGearInfo(itemGuid)
     }
 end
 
--- Deduplicated container items (one entry per stack root!)
+-- Deduplicated container items (one real sampleGuid per stack!)
 local function GetContainerItems(containerGuid)
     local items = {}
     local seen = {}
@@ -626,10 +667,10 @@ local function GetContainerItems(containerGuid)
             for _, itemObj in pairs(inv.InventoryContainer.Items) do
                 local itemEnt = itemObj and itemObj.Item
                 if itemEnt and itemEnt.Uuid and itemEnt.Uuid.EntityUuid then
-                    local rootGuid = ResolveStackRoot(itemEnt.Uuid.EntityUuid)
-                    if not seen[rootGuid] then
-                        seen[rootGuid] = true
-                        items[#items + 1] = rootGuid
+                    local stackKey, sampleGuid = ResolveStackInfo(itemEnt.Uuid.EntityUuid)
+                    if not seen[stackKey] then
+                        seen[stackKey] = true
+                        items[#items + 1] = sampleGuid
                     end
                 end
             end
@@ -992,21 +1033,47 @@ end)
 -- =========================================================
 -- Party Scanner (For Dedicated Forge UI + Ware Fusion + Crystal Lookup)
 -- =========================================================
+local function GetAllPartyCharGuids()
+    local res = {}
+    local seen = {}
+    local function add(cid)
+        if type(cid) == "string" and cid ~= "" then
+            local k = CleanGuid(cid)
+            if not seen[k] then
+                seen[k] = true
+                res[#res + 1] = cid
+            end
+        end
+    end
+    local okDb, rows = pcall(function() return Osi.DB_Players:Get(nil) end)
+    if okDb and rows then
+        for _, row in ipairs(rows) do
+            if row and row[1] then add(row[1]) end
+        end
+    end
+    local okP, party = pcall(Ext.Entity.GetAllEntitiesWithComponent, "PartyMember")
+    if okP and party then
+        for _, ent in pairs(party) do
+            if ent and ent.Uuid and ent.Uuid.EntityUuid then
+                add(ent.Uuid.EntityUuid)
+            end
+        end
+    end
+    local okH, host = pcall(Osi.GetHostCharacter)
+    if okH and host then add(host) end
+    return res
+end
+
 local function CollectPartyEquippedMap()
     local eqMap = {}
-    local ok, party = pcall(Ext.Entity.GetAllEntitiesWithComponent, "PartyMember")
-    if not ok or not party then return eqMap end
-    for _, ent in pairs(party) do
-        if ent and ent.Uuid and ent.Uuid.EntityUuid then
-            local cid = ent.Uuid.EntityUuid
-            local cname = GetEntityDisplayName(cid, "队友")
-            for _, slot in ipairs(EQUIP_SLOTS) do
-                local okE, it = pcall(Osi.GetEquippedItem, cid, slot)
-                if okE and it and it ~= "" then
-                    local root = ResolveStackRoot(it)
-                    eqMap[root] = { ownerGuid = cid, ownerName = cname, slot = slot }
-                    eqMap[CleanGuid(root)] = eqMap[root]
-                end
+    for _, cid in ipairs(GetAllPartyCharGuids()) do
+        local cname = GetEntityDisplayName(cid, "队友")
+        for _, slot in ipairs(EQUIP_SLOTS) do
+            local okE, it = pcall(Osi.GetEquippedItem, cid, slot)
+            if okE and it and it ~= "" then
+                local root = ResolveStackRoot(it)
+                eqMap[root] = { ownerGuid = cid, ownerName = cname, slot = slot }
+                eqMap[CleanGuid(root)] = eqMap[root]
             end
         end
     end
@@ -1015,6 +1082,7 @@ end
 
 local function ScanPartyInventoryFull()
     local eqMap = CollectPartyEquippedMap()
+    local partyChars = GetAllPartyCharGuids()
     local seen = {}
     local crystalStacks = { {}, {}, {}, {} }
     local crystalTotals = { 0, 0, 0, 0 }
@@ -1023,44 +1091,38 @@ local function ScanPartyInventoryFull()
 
     -- 1. First include all equipped items into upgradeables (always top of list!)
     local seenEq = {}
-    local okP, party = pcall(Ext.Entity.GetAllEntitiesWithComponent, "PartyMember")
-    if okP and party then
-        for _, ent in pairs(party) do
-            if ent and ent.Uuid and ent.Uuid.EntityUuid then
-                local cid = ent.Uuid.EntityUuid
-                local cname = GetEntityDisplayName(cid, "队友")
-                for _, slot in ipairs(EQUIP_SLOTS) do
-                    local okE, it = pcall(Osi.GetEquippedItem, cid, slot)
-                    if okE and it and it ~= "" then
-                        local root = ResolveStackRoot(it)
-                        if not seenEq[root] then
-                            seenEq[root] = true
-                            seen[root] = true
-                            local info = GetItemGearInfo(root)
-                            if info.kind == "gear" and not info.isStory and info.rank >= 1 and info.rank <= 4 then
-                                local upgLvl = GetUpgradeLevel(root)
-                                upgradeables[#upgradeables + 1] = {
-                                    guid = root,
-                                    name = GetEntityDisplayName(root, info.statId),
-                                    rank = info.rank,
-                                    tierCN = RANK_CN[info.rank] or "?",
-                                    owner = cname,
-                                    equipped = true,
-                                    upgLvl = upgLvl,
-                                    cat = info.category,
-                                    nextCost = UPGRADE_COSTS[upgLvl] or 0,
-                                }
-                            end
-                        end
+    for _, cid in ipairs(partyChars) do
+        local cname = GetEntityDisplayName(cid, "队友")
+        for _, slot in ipairs(EQUIP_SLOTS) do
+            local okE, it = pcall(Osi.GetEquippedItem, cid, slot)
+            if okE and it and it ~= "" then
+                local root = ResolveStackRoot(it)
+                if not seenEq[root] then
+                    seenEq[root] = true
+                    seen[root] = true
+                    local info = GetItemGearInfo(root)
+                    if info.kind == "gear" and not info.isStory and info.rank >= 1 and info.rank <= 4 then
+                        local upgLvl = GetUpgradeLevel(root)
+                        upgradeables[#upgradeables + 1] = {
+                            guid = root,
+                            name = GetEntityDisplayName(root, info.statId),
+                            rank = info.rank,
+                            tierCN = RANK_CN[info.rank] or "?",
+                            owner = cname,
+                            equipped = true,
+                            upgLvl = upgLvl,
+                            cat = info.category,
+                            nextCost = UPGRADE_COSTS[upgLvl] or 0,
+                        }
                     end
                 end
             end
         end
     end
 
-    -- 2. Recursively scan all party backpacks (including sorting bags AND forge boxes so nothing is hidden!)
+    -- 2. Recursively scan all party backpacks (including sorting bags AND forge boxes)
     local function walk(containerGuid, ownerName, depth)
-        if depth > 3 or not containerGuid or containerGuid == "" then return end
+        if depth > 4 or not containerGuid or containerGuid == "" then return end
         local items = GetContainerItems(containerGuid)
         for _, root in ipairs(items) do
             if not seen[root] then
@@ -1116,13 +1178,8 @@ local function ScanPartyInventoryFull()
         end
     end
 
-    if okP and party then
-        for _, ent in pairs(party) do
-            if ent and ent.Uuid and ent.Uuid.EntityUuid then
-                local cid = ent.Uuid.EntityUuid
-                walk(cid, GetEntityDisplayName(cid, "队友"), 0)
-            end
-        end
+    for _, cid in ipairs(partyChars) do
+        walk(cid, GetEntityDisplayName(cid, "队友"), 0)
     end
 
     table.sort(fusables, function(a, b)
@@ -1503,6 +1560,11 @@ local function ProcessFusionBox(boxGuid, casterGuid)
 
         if totalUnits < 3 then
             ShowOverheadMsg(casterGuid, "HB_MSG_FUSION_LOW")
+            Ext.Utils.Print(string.format("[装备融合匣] 材料不足 %d/3，匣内共 %d 个对象：", totalUnits, #rawItems))
+            for _, g in ipairs(rawItems) do
+                local inf = GetItemGearInfo(g)
+                Ext.Utils.Print(string.format("  - guid=%s kind=%s rank=%s amt=%s sid=%s story=%s", tostring(g), tostring(inf.kind), tostring(inf.rank), tostring(inf.amount), tostring(inf.statId), tostring(inf.isStory)))
+            end
             return
         end
 
@@ -1780,10 +1842,10 @@ local function RebuildFusionList()
     tbl.RowBg = true
     tbl.Borders = true
     tbl.SizingStretchProp = true
-    tbl:AddColumn("选", nil, 0.5)
-    tbl:AddColumn("品质", nil, 0.7)
-    tbl:AddColumn("装备名称", nil, 4.2)
-    tbl:AddColumn("归属 / 标记", nil, 1.8)
+    tbl:AddColumn("选", nil, 1)
+    tbl:AddColumn("品质", nil, 2)
+    tbl:AddColumn("装备名称", nil, 10)
+    tbl:AddColumn("归属 / 标记", nil, 4)
 
     local visibleItems = {}
     for _, item in ipairs(state.fusables or {}) do
@@ -1850,11 +1912,11 @@ local function RebuildUpgradeList()
     tbl.RowBg = true
     tbl.Borders = true
     tbl.SizingStretchProp = true
-    tbl:AddColumn("品质", nil, 0.7)
-    tbl:AddColumn("装备名称", nil, 3.3)
-    tbl:AddColumn("状态 / 归属", nil, 1.5)
-    tbl:AddColumn("强化", nil, 0.7)
-    tbl:AddColumn("一键强化", nil, 1.8)
+    tbl:AddColumn("品质", nil, 2)
+    tbl:AddColumn("装备名称", nil, 9)
+    tbl:AddColumn("状态 / 归属", nil, 4)
+    tbl:AddColumn("强化", nil, 2)
+    tbl:AddColumn("一键强化", nil, 5)
 
     local shown = 0
     for idx, item in ipairs(state.upgradeables or {}) do
@@ -2057,7 +2119,7 @@ local function CreateForgeWindow()
 
     ui.fuseListWin = tabFuse:AddChildWindow("HBFuseListChild")
     ui.fuseListWin.Size = { 0, 265 }
-    ui.fuseListWin.Border = true
+    ui.fuseListWin:SetColor("ChildBg", { 0.08, 0.09, 0.12, 0.85 })
 
     ui.fuseCountTxt = tabFuse:AddText("已选 0 件（可融合 0 组）")
     ui.fuseCountTxt:SetColor("Text", COL_GOLD)
@@ -2101,11 +2163,15 @@ local function CreateForgeWindow()
 
     ui.upgListWin = tabUpg:AddChildWindow("HBUpgListChild")
     ui.upgListWin.Size = { 0, 420 }
-    ui.upgListWin.Border = true
+    ui.upgListWin:SetColor("ChildBg", { 0.08, 0.09, 0.12, 0.85 })
 end
 
 local function ToggleForgeWindow(forceOpen)
-    CreateForgeWindow()
+    local ok, err = pcall(CreateForgeWindow)
+    if not ok then
+        Ext.Utils.PrintError("[HBForge] CreateForgeWindow error: " .. tostring(err))
+        return
+    end
     if forceOpen == true then
         ui.win.Open = true
     else
@@ -2115,6 +2181,8 @@ local function ToggleForgeWindow(forceOpen)
         RequestRefresh()
     end
 end
+
+Ext.Utils.Print("[HBForge] Client Forge UI loaded! Press F9 or click 【打开融合强化工坊】.")
 
 Ext.RegisterNetListener(CH_OPEN_UI, function(_, _, _)
     pcall(ToggleForgeWindow, true)
