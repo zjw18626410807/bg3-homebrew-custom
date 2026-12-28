@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <save>
   <version major="4" minor="8" revision="0" build="700" />
   <region id="ModuleSettings">
@@ -493,6 +493,22 @@
               <attribute id="PublishHandle" type="uint64" value="0" />
               <attribute id="UUID" type="guid" value="74a00bb6-b29e-497d-8410-2307ceb876fe" />
               <attribute id="Version64" type="int64" value="0" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="The_Treasure_Trove_b0a295fe-1748-bc29-f860-ee3599fdadc1" />
+              <attribute id="MD5" type="LSString" value="2cd4c2d9924953eb51a89e788f36f14f" />
+              <attribute id="Name" type="LSString" value="The Treasure Trove" />
+              <attribute id="PublishHandle" type="uint64" value="4347177" />
+              <attribute id="UUID" type="guid" value="b0a295fe-1748-bc29-f860-ee3599fdadc1" />
+              <attribute id="Version64" type="int64" value="36028797018964016" />
+            </node>
+            <node id="ModuleShortDesc">
+              <attribute id="Folder" type="LSString" value="The_Treasure_Trove_b0a295fe-1748-bc29-f860-ee3599fdadc1" />
+              <attribute id="MD5" type="LSString" value="" />
+              <attribute id="Name" type="LSString" value="The Treasure Trove CH Loc" />
+              <attribute id="PublishHandle" type="uint64" value="0" />
+              <attribute id="UUID" type="guid" value="557d27db-885d-4cb4-86f8-93e397d9167a" />
+              <attribute id="Version64" type="int64" value="38280598980132866" />
             </node>
             <node id="ModuleShortDesc">
               <attribute id="Folder" type="LSString" value="HomeBrew_EnemyRandomDrops" />
