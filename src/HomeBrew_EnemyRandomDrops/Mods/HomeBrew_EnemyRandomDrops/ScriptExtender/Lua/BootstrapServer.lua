@@ -362,38 +362,41 @@ local function PickTierByActAndRank(act, rank, enemyLevel)
     local r = Ext.Math.Random(1, 100)
     if act == 1 then
         if rank == "boss" then
-            return (r <= 70) and "Rare" or "Epic"
+            if r <= 45 then return "Rare"
+            elseif r <= 92 then return "Epic"
+            else return "Legendary" end
         elseif rank == "elite" or (enemyLevel and enemyLevel >= 6) then
-            if r <= 30 then return "Uncommon"
-            elseif r <= 92 then return "Rare"
+            if r <= 15 then return "Uncommon"
+            elseif r <= 80 then return "Rare"
             else return "Epic" end
         else
-            return (r <= 75) and "Uncommon" or "Rare"
+            if r <= 60 then return "Uncommon"
+            elseif r <= 95 then return "Rare"
+            else return "Epic" end
         end
     elseif act == 2 then
         if rank == "boss" then
-            if r <= 20 then return "Rare"
-            elseif r <= 85 then return "Epic"
+            if r <= 10 then return "Rare"
+            elseif r <= 70 then return "Epic"
             else return "Legendary" end
         elseif rank == "elite" then
-            if r <= 65 then return "Rare"
-            elseif r <= 97 then return "Epic"
+            if r <= 35 then return "Rare"
+            elseif r <= 90 then return "Epic"
             else return "Legendary" end
         else
-            if r <= 35 then return "Uncommon"
-            elseif r <= 92 then return "Rare"
-            else return "Epic" end
+            if r <= 20 then return "Uncommon"
+            elseif r <= 80 then return "Rare"
+            elseif r <= 98 then return "Epic"
+            else return "Legendary" end
         end
     else
         if rank == "boss" then
-            return (r <= 45) and "Epic" or "Legendary"
+            return (r <= 25) and "Epic" or "Legendary"
         elseif rank == "elite" then
-            if r <= 15 then return "Rare"
-            elseif r <= 75 then return "Epic"
-            else return "Legendary" end
+            return (r <= 55) and "Epic" or "Legendary"
         else
-            if r <= 45 then return "Rare"
-            elseif r <= 92 then return "Epic"
+            if r <= 25 then return "Rare"
+            elseif r <= 85 then return "Epic"
             else return "Legendary" end
         end
     end
@@ -402,17 +405,18 @@ end
 local function RollGearDropCount(rank)
     local r = Ext.Math.Random(1, 100)
     if rank == "boss" then
-        -- 100% guaranteed: 30% -> 2 items, 70% -> 1 item
-        return (r <= 30) and 2 or 1
+        -- 100% guaranteed: 30% -> 3 items, 70% -> 2 items
+        return (r <= 30) and 3 or 2
     elseif rank == "elite" then
-        -- 10% -> 2 items, 50% -> 1 item, 40% -> 0
-        if r <= 10 then return 2
-        elseif r <= 60 then return 1
-        else return 0 end
+        -- 100% guaranteed: 5% -> 3 items, 20% -> 2 items, 75% -> 1 item
+        if r <= 5 then return 3
+        elseif r <= 25 then return 2
+        else return 1 end
     else
-        -- normal: 3% -> 2 items, 20% -> 1 item, 77% -> 0
-        if r <= 3 then return 2
-        elseif r <= 23 then return 1
+        -- normal: 1% -> 3 items, 10% -> 2 items, 50% -> 1 item (61% total)
+        if r <= 1 then return 3
+        elseif r <= 11 then return 2
+        elseif r <= 61 then return 1
         else return 0 end
     end
 end
@@ -420,17 +424,18 @@ end
 local function RollCrystalDropCount(rank)
     local r = Ext.Math.Random(1, 100)
     if rank == "boss" then
-        -- 100% guaranteed: 50% -> 2 crystals, 50% -> 1 crystal
-        return (r <= 50) and 2 or 1
+        -- 100% guaranteed: 40% -> 3 crystals, 60% -> 2 crystals
+        return (r <= 40) and 3 or 2
     elseif rank == "elite" then
-        -- 15% -> 2 crystals, 60% -> 1 crystal, 25% -> 0
-        if r <= 15 then return 2
-        elseif r <= 75 then return 1
-        else return 0 end
+        -- 100% guaranteed: 5% -> 3 crystals, 25% -> 2 crystals, 70% -> 1 crystal
+        if r <= 5 then return 3
+        elseif r <= 30 then return 2
+        else return 1 end
     else
-        -- normal: 5% -> 2 crystals, 25% -> 1 crystal, 70% -> 0
-        if r <= 5 then return 2
-        elseif r <= 30 then return 1
+        -- normal: 1% -> 3 crystals, 10% -> 2 crystals, 50% -> 1 crystal (61% total)
+        if r <= 1 then return 3
+        elseif r <= 11 then return 2
+        elseif r <= 61 then return 1
         else return 0 end
     end
 end
